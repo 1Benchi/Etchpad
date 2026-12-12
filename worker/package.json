@@ -1,0 +1,10 @@
+{
+  "name": "@etchpad/sniper-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone 6-Block Taproot Commit-Reveal Sniper Daemon for EtchPad ($ETCHPAD)",
+  "scripts": {
+    "start": "npx tsx sniper.ts",
+    "dry-run:signet": "npx tsx sniper.ts"
+  }
+}
