@@ -14,26 +14,26 @@ const WALLET_OPTIONS: Array<{
   {
     id: "xverse",
     name: "Xverse Wallet",
-    subtitle: "Taproot Ordinals & Runes PSBT via sats-connect",
-    tag: "TAPROOT",
+    subtitle: "Popular Bitcoin wallet for tokens & collectibles",
+    tag: "POPULAR",
   },
   {
     id: "unisat",
     name: "UniSat Wallet",
-    subtitle: "Direct browser extension Runes & Taproot signing",
+    subtitle: "Easy browser wallet built for Bitcoin Runes",
     tag: "RUNES",
   },
   {
     id: "leather",
     name: "Leather",
-    subtitle: "Bitcoin Taproot P2TR & SegWit PSBT signing",
-    tag: "P2TR",
+    subtitle: "Simple, trusted Bitcoin browser wallet",
+    tag: "BITCOIN",
   },
   {
     id: "okx",
-    name: "OKX Web3 Wallet",
-    subtitle: "Multi-chain Bitcoin Taproot & Runes DEX wallet",
-    tag: "DEX",
+    name: "OKX Wallet",
+    subtitle: "All-in-one crypto & Bitcoin marketplace wallet",
+    tag: "MULTI-CHAIN",
   },
 ];
 
@@ -78,7 +78,7 @@ export function WalletConnectModal() {
         <div className="flex items-center justify-between pb-4 border-b border-[var(--ep-border)]">
           <div className="flex items-center gap-2.5">
             <Wallet className="w-4 h-4 text-[#FF4A1C]" />
-            <h2 className="text-[16px] font-semibold">Connect Bitcoin Wallet</h2>
+            <h2 className="text-[16px] font-semibold">Choose Your Bitcoin Wallet</h2>
           </div>
           <button
             type="button"
@@ -96,7 +96,7 @@ export function WalletConnectModal() {
             <div className="flex items-center justify-between text-[12px] font-mono">
               <span className="inline-flex items-center gap-1.5 text-[#22C55E] font-semibold uppercase">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                {wallet.isPreview ? "Preview Session" : `${wallet.provider} Connected`}
+                {wallet.isPreview ? "Preview Mode Active" : `${wallet.provider} Connected`}
               </span>
               <span className="text-[var(--ep-muted)] uppercase">{network}</span>
             </div>
@@ -109,7 +109,7 @@ export function WalletConnectModal() {
               className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-mono text-[#FF4A1C] hover:underline"
             >
               <LogOut className="w-3.5 h-3.5" />
-              Disconnect
+              Disconnect wallet
             </button>
           </div>
         )}
@@ -155,7 +155,7 @@ export function WalletConnectModal() {
                         : "text-[var(--ep-muted)] border border-[var(--ep-border)]"
                   }`}
                 >
-                  {isBusy ? "Connecting…" : isDetected ? "Detected" : "Connect"}
+                  {isBusy ? "Opening…" : isDetected ? "Ready" : "Connect"}
                 </span>
               </button>
             );
@@ -170,7 +170,7 @@ export function WalletConnectModal() {
             className="w-full h-11 rounded-full bg-[#FF4A1C]/12 hover:bg-[#FF4A1C]/20 border border-[#FF4A1C]/40 text-[#FF4A1C] font-semibold text-[13px] flex items-center justify-center gap-2 transition"
           >
             <Eye className="w-4 h-4" />
-            <span>Preview without wallet (Explore &amp; Queue locally)</span>
+            <span>Try Without a Wallet (Free Preview Mode)</span>
           </button>
         </div>
       </div>

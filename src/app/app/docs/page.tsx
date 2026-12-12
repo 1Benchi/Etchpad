@@ -4,24 +4,24 @@ import { Shield, Terminal, Coins, Rocket, ArrowRight, Cpu } from "lucide-react";
 
 const PHASE_2_ITEMS = [
   {
-    tag: "PHASE 2.1",
-    title: "Sealed Priority Slot Auctions",
-    body: "Zero-leak sealed-bid priority ordering for hyper-contested grail drops (PEPE #987,285, SATS #985,365, DOGE #995,112, GOLD #993,088) so EtchPad users never compete blind against each other.",
+    tag: "COMING NEXT · 01",
+    title: "Fair Priority Slots for Famous Names",
+    body: "Private priority spots for super popular names like PEPE, SATS, DOGE, and GOLD so EtchPad users don't accidentally bid against each other.",
   },
   {
-    tag: "PHASE 2.2",
-    title: "Telegram & Discord U-20 Block Alerts",
-    body: "Real-time webhook & bot notifications 20 blocks (~3.3 hours) before any watched 4-letter ticker enters its U-12 Taproot pre-commit window.",
+    tag: "COMING NEXT · 02",
+    title: "Telegram & Discord Unlock Alerts",
+    body: "Get an automatic message on Telegram or Discord ~3 hours before any name on your watchlist is about to unlock.",
   },
   {
-    tag: "PHASE 2.3",
-    title: "Automated 100+ UTXO Batch Fan-Out",
-    body: "1-transaction Taproot UTXO splitter preparing 100+ clean payment inputs for high-throughput open minting and parallel 4-letter block sweeps.",
+    tag: "COMING NEXT · 03",
+    title: "Multi-Claim Wallet Helper",
+    body: "Prepare your wallet in one click when you want to claim several 4-letter names in the same day without waiting between transactions.",
   },
   {
-    tag: "PHASE 2.4",
-    title: "Live U-1 Mempool Contention Monitor",
-    body: "Sub-second Mempool.space WebSocket radar tracking rival OP_RETURN 0x6a5d reveal fee rates during Block U-1 and triggering bounded RBF replacements.",
+    tag: "COMING NEXT · 04",
+    title: "Live Network Rush Monitor",
+    body: "See how busy Bitcoin is right before a major drop and let EtchPad automatically adjust your speed up to your chosen safety limit.",
   },
 ];
 
@@ -31,126 +31,122 @@ export default function DocsPage() {
       {/* Header */}
       <div>
         <div className="font-mono text-[11px] uppercase tracking-widest text-[#FF4A1C] font-semibold">
-          PROTOCOL SPECIFICATION &amp; ARCHITECTURE
+          EASY START-TO-FINISH GUIDE
         </div>
         <h1 className="mt-1 text-[24px] sm:text-[32px] font-bold tracking-[-0.025em]">
-          Bitcoin Block 980,000 Guide &amp; Roadmap
+          How EtchPad Works (In Plain English)
         </h1>
         <p className="mt-1.5 text-[14px] text-[var(--ep-secondary)] max-w-[740px]">
-          How continuous reverse-alphabetical Runes unlocking works in{" "}
-          <span className="font-mono">ordinals/ord</span>, why 6-block Taproot commit-reveal
-          prevents mempool front-running, and what is next for{" "}
-          <span className="font-mono font-semibold">$ETCHPAD</span>.
+          New to Bitcoin token names? Here is everything you need to know about why 4-letter names
+          are unlocking at Block 980,000 and how EtchPad helps you claim them safely.
         </p>
       </div>
 
-      {/* Section 1: Block 980,000 Unlock Math */}
+      {/* Section 1: Block 980,000 Unlock Story */}
       <section className="rounded-[16px] ep-app-surface border p-5 sm:p-7 space-y-4">
         <div className="flex items-center gap-2 font-mono text-[12px] font-bold text-[#FF4A1C]">
           <Terminal className="w-4 h-4" />
-          <span>01 · CONTINUOUS BASE-26 UNLOCK SCHEDULE</span>
+          <span>01 · THE BIG IDEA</span>
         </div>
         <h2 className="text-[19px] font-bold">
-          Why Block 980,000 unlocks all 456,976 four-letter Runes
+          Why 4-letter names on Bitcoin are like 4-letter .com domains
         </h2>
         <p className="text-[14px] leading-[1.65] text-[var(--ep-secondary)]">
-          When Casey Rodarmor&apos;s Runes protocol activated at Bitcoin Halving Block{" "}
-          <span className="font-mono font-semibold text-[var(--ep-ink)]">840,000</span>, only names
-          with 13 to 28 letters (<span className="font-mono">STEPS[12]</span> and above) were
-          unlocked to prevent early namespace squatting. Every{" "}
-          <span className="font-mono font-semibold text-[var(--ep-ink)]">17,500 blocks</span>{" "}
-          (<span className="font-mono">210,000 / 12</span>, ~121.5 days), one shorter character
-          tier unlocks linearly in reverse-alphabetical order (<span className="font-mono">Z…Z</span>{" "}
-          down to <span className="font-mono">A…A</span>):
+          On Bitcoin&apos;s official token standard (called <strong>Runes</strong>), every token
+          name is <strong>100% one-of-a-kind forever</strong>. Once someone claims a name like{" "}
+          <span className="font-mono font-semibold text-[var(--ep-ink)]">ZERO</span> or{" "}
+          <span className="font-mono font-semibold text-[var(--ep-ink)]">SATS</span>, nobody else
+          can ever create another token with that name. When Runes launched in April 2024, short
+          names were locked so early insiders couldn&apos;t grab them all on Day 1. Every ~4 months,
+          names unlock one letter shorter—and at{" "}
+          <span className="font-mono font-semibold text-[var(--ep-ink)]">Block 980,000</span>, the
+          4-letter era finally begins:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-[12px]">
           <div className="p-4 rounded-xl ep-app-track border">
-            <div className="text-[var(--ep-muted)]">5-LETTER TIER</div>
+            <div className="text-[var(--ep-muted)]">5-LETTER NAMES</div>
             <div className="mt-1 text-[15px] font-bold">#962,500 – #979,999</div>
-            <div className="mt-1 text-[var(--ep-secondary)]">ZZZZZ → AAAAA (~679/blk)</div>
+            <div className="mt-1 text-[var(--ep-secondary)]">ZZZZZ down to AAAAA</div>
           </div>
           <div className="p-4 rounded-xl bg-[#FF4A1C]/12 border border-[#FF4A1C]/45">
-            <div className="text-[#FF4A1C] font-bold">4-LETTER TIER (FOCUS)</div>
+            <div className="text-[#FF4A1C] font-bold">4-LETTER NAMES (NOW)</div>
             <div className="mt-1 text-[15px] font-bold">#980,000 – #997,499</div>
-            <div className="mt-1 text-[var(--ep-secondary)]">ZZZZ → AAAA (~26.11/blk)</div>
+            <div className="mt-1 text-[var(--ep-secondary)]">~26 new names every 10 mins</div>
           </div>
           <div className="p-4 rounded-xl ep-app-track border">
-            <div className="text-[var(--ep-muted)]">3-LETTER TIER</div>
+            <div className="text-[var(--ep-muted)]">3-LETTER NAMES (LATER)</div>
             <div className="mt-1 text-[15px] font-bold">#997,500 – #1,014,999</div>
-            <div className="mt-1 text-[var(--ep-secondary)]">ZZZ → AAA (~1.004/blk)</div>
+            <div className="mt-1 text-[var(--ep-secondary)]">ZZZ down to AAA (~1 per block)</div>
           </div>
         </div>
       </section>
 
-      {/* Section 2: 6-Block Commit Shield */}
+      {/* Section 2: Anti-Bot Protection */}
       <section
         id="commit-shield"
         className="rounded-[16px] ep-app-surface border p-5 sm:p-7 space-y-4"
       >
         <div className="flex items-center gap-2 font-mono text-[12px] font-bold text-[#FF4A1C]">
           <Shield className="w-4 h-4" />
-          <span>02 · COMMIT_CONFIRMATIONS = 6</span>
+          <span>02 · STAYING SAFE FROM BOTS</span>
         </div>
         <h2 className="text-[19px] font-bold">
-          Taproot Commit-Reveal Anti-Front-Run Architecture
+          How our 2-Step &quot;Sealed Envelope&quot; stops bots from stealing your name
         </h2>
         <p className="text-[14px] leading-[1.65] text-[var(--ep-secondary)]">
-          If Runes allowed single-transaction etching, any mining pool or mempool sniper seeing
-          your unconfirmed transaction could copy your ticker and outbid your fee rate. To stop
-          this, <span className="font-mono">ord</span> enforces{" "}
-          <span className="font-mono font-semibold text-[var(--ep-ink)]">
-            Runestone::COMMIT_CONFIRMATIONS = 6
-          </span>
-          :
+          On Bitcoin, unconfirmed transactions wait in a public queue before being finalized. If you
+          tried to claim a great 4-letter name in plain sight, automated bots would read the name
+          you want, pay a slightly higher fee, and steal it right in front of you. Here is how
+          EtchPad protects you automatically:
         </p>
 
         <ol className="space-y-2.5 text-[13.5px] text-[var(--ep-secondary)] list-decimal pl-5">
           <li>
-            <strong className="text-[var(--ep-ink)]">U - 12 Hidden Taproot Pre-Commit:</strong>{" "}
-            EtchPad embeds the stripped little-endian bytes of your Rune integer inside a Tapscript
-            leaf (<span className="font-mono">OP_0 OP_IF &lt;commitment&gt; OP_ENDIF</span>).
-            On-chain, only a 32-byte Schnorr tweaked public key is visible—zero plaintext leaks.
-          </li>
-          <li>
-            <strong className="text-[var(--ep-ink)]">U - 12 → U - 6 Confirmation Seal:</strong>{" "}
-            Your Commit UTXO matures across 6 Bitcoin blocks while the target name is still
-            protocol-locked.
+            <strong className="text-[var(--ep-ink)]">
+              Step 1 — Private Lock (2 hours before unlock):
+            </strong>{" "}
+            EtchPad places a hidden reservation on Bitcoin—like a sealed envelope. Nobody watching
+            Bitcoin can tell which 4-letter name is inside.
           </li>
           <li>
             <strong className="text-[var(--ep-ink)]">
-              Exact-Block Reveal (<span className="font-mono">nLockTime = U</span>):
+              Step 2 — 6-Block Safety Wait (~1 hour):
             </strong>{" "}
-            The instant Block <span className="font-mono">U - 1</span> mines, the Reveal TX
-            spending your 6-conf Commit UTXO becomes valid for Block{" "}
-            <span className="font-mono">U</span>. Even if a rival sees your reveal in the mempool at{" "}
-            <span className="font-mono">U - 1</span>, they cannot front-run you unless they also
-            pre-committed that exact same name 6+ blocks earlier!
+            Bitcoin confirms your sealed reservation across 6 blocks while the name is still locked,
+            securing your spot ahead of time.
+          </li>
+          <li>
+            <strong className="text-[var(--ep-ink)]">
+              Step 3 — Instant Claim at Unlock:
+            </strong>{" "}
+            The exact moment your name&apos;s unlock block arrives, EtchPad opens the envelope to
+            finish your claim and delivers the tokens directly to your Bitcoin wallet. Even if a bot
+            sees it then, it&apos;s too late for them—because they didn&apos;t wait out the 1-hour
+            safety lock!
           </li>
         </ol>
       </section>
 
-      {/* Section 3: Runestone Encoding & Standalone Sniper Worker */}
+      {/* Section 3: Easy Token Creation & $ETCHPAD Perks */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section id="runestone" className="rounded-[16px] ep-app-surface border p-5 sm:p-6 space-y-3">
           <div className="flex items-center gap-2 font-mono text-[12px] font-bold text-[#FF4A1C]">
             <Cpu className="w-4 h-4" />
-            <span>03 · LEB128 RUNESTONE ENCODING &amp; WORKER</span>
+            <span>03 · NO CODING NEEDED</span>
           </div>
           <h3 className="text-[17px] font-bold">
-            OP_RETURN 0x6a 0x5d &amp; Standalone Sniper Daemon
+            EtchPad handles all the Bitcoin tech behind the scenes
           </h3>
           <p className="text-[13.5px] leading-[1.6] text-[var(--ep-secondary)]">
-            Every Reveal TX carries a compact <span className="font-mono">OP_RETURN OP_13</span>{" "}
-            (<span className="font-mono">0x6a5d</span>) script encoding tag-value pairs as unsigned
-            LEB128 varints (Flags, Rune ID, Divisibility, Spacers bitmask, Unicode Symbol, Premine,
-            Mint Amount, Cap, Pointer).
+            You simply pick your 4-letter name, optional dots (like{" "}
+            <span className="font-mono">Z•E•R•O</span>), a symbol, and how many tokens to create.
+            EtchPad automatically builds the official Bitcoin token data and delivers everything to
+            your connected wallet (Xverse, UniSat, Leather, or OKX).
           </p>
           <p id="worker" className="text-[13.5px] leading-[1.6] text-[var(--ep-secondary)]">
-            The included <span className="font-mono">/worker/sniper.ts</span> daemon subscribes to
-            Mempool.space WebSockets + Blockstream REST failover, running in safe{" "}
-            <span className="font-mono">NETWORK=signet</span> /{" "}
-            <span className="font-mono">DRY_RUN=true</span> mode by default.
+            Want to practice first? You can explore every tool in <strong>Preview Mode</strong>{" "}
+            without connecting a wallet or spending a single cent.
           </p>
         </section>
 
@@ -160,39 +156,43 @@ export default function DocsPage() {
         >
           <div className="flex items-center gap-2 font-mono text-[12px] font-bold text-[#FF4A1C]">
             <Coins className="w-4 h-4" />
-            <span>04 · $ETCHPAD ECOSYSTEM UTILITY</span>
+            <span>04 · $ETCHPAD HOLDER PERKS</span>
           </div>
-          <h3 className="text-[17px] font-bold">Zero-Fee Etching &amp; Pro Sniper Perks</h3>
+          <h3 className="text-[17px] font-bold">Why hold $ETCHPAD?</h3>
           <ul className="space-y-2 text-[13.5px] text-[var(--ep-secondary)]">
-            <li>• <strong>0% Platform Fee:</strong> Waives the standard 1,500 sat launch fee.</li>
-            <li>• <strong>50-Name Batch Radar:</strong> Full batch Hiro lookups &amp; CSV export.</li>
+            <li>• <strong>0% Service Fees:</strong> Claim and reserve names with zero platform fee.</li>
             <li>
-              • <strong>Priority RBF Loop:</strong> Automated mempool fee replacement up to your
-              configured <span className="font-mono">maxRbfSatVb</span> ceiling.
+              • <strong>50-Name Bulk Checker:</strong> Check whole lists of names at once and export
+              spreadsheets.
             </li>
             <li>
-              • <strong>Phase 2 Slot Access:</strong> Priority participation in sealed slot auctions.
+              • <strong>Auto-Speed Boost:</strong> Automatically stay ahead if network fees jump
+              during a popular drop.
+            </li>
+            <li>
+              • <strong>Priority Access:</strong> Early access to upcoming alert bots and priority
+              drop slots.
             </li>
           </ul>
         </section>
       </div>
 
-      {/* Section 4: Phase 2 Roadmap */}
+      {/* Section 4: Upcoming Features Roadmap */}
       <section id="roadmap" className="rounded-[16px] ep-app-surface border p-5 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-2 font-mono text-[12px] font-bold text-[#FF4A1C]">
               <Rocket className="w-4 h-4" />
-              <span>05 · PHASE 2 ENGINEERING ROADMAP</span>
+              <span>05 · WHAT&apos;S COMING NEXT</span>
             </div>
-            <h2 className="mt-1 text-[19px] font-bold">Next-Generation Contention Tooling</h2>
+            <h2 className="mt-1 text-[19px] font-bold">Upcoming Features Roadmap</h2>
           </div>
 
           <Link
             href="/app/studio"
             className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#FF4A1C] text-white text-[12.5px] font-semibold"
           >
-            Launch Studio <ArrowRight className="w-3.5 h-3.5" />
+            Try Launch Studio <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 

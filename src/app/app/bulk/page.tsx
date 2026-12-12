@@ -44,7 +44,7 @@ const PRESETS: Record<string, string[]> = {
     "SEED",
     "UTXO",
   ],
-  "Next 10 Repeating": [
+  "10 Repeating Names": [
     "ZZZZ",
     "YYYY",
     "XXXX",
@@ -56,7 +56,7 @@ const PRESETS: Record<string, string[]> = {
     "RRRR",
     "AAAA",
   ],
-  "Top 15 Words": [
+  "15 Clean Words": [
     "ZERO",
     "ZOOM",
     "WOLF",
@@ -78,7 +78,7 @@ const PRESETS: Record<string, string[]> = {
 type SortKey = "unlockBlock" | "rarityScore" | "name" | "status";
 
 export default function BulkScannerPage() {
-  const [input, setInput] = useState(PRESETS["Top 15 Words"].join(", "));
+  const [input, setInput] = useState(PRESETS["15 Clean Words"].join(", "));
   const [rows, setRows] = useState<BulkScanRow[]>([]);
   const [scanning, setScanning] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -96,7 +96,7 @@ export default function BulkScannerPage() {
   const handleRunScan = async (namesOverride?: string[]) => {
     const targetNames = namesOverride ?? parsedList;
     if (targetNames.length === 0) {
-      setErrorMsg("Enter between 1 and 50 Rune names.");
+      setErrorMsg("Please type between 1 and 50 names.");
       return;
     }
 
@@ -110,7 +110,7 @@ export default function BulkScannerPage() {
       });
       const json = await res.json();
       if (!res.ok) {
-        throw new Error(json.error || "Bulk scan failed");
+        throw new Error(json.error || "Check failed");
       }
       setRows(json.results as BulkScanRow[]);
     } catch (err) {
@@ -145,16 +145,16 @@ export default function BulkScannerPage() {
   const handleExportCsv = () => {
     if (sortedRows.length === 0) return;
     const header = [
-      "Rune",
-      "Length",
+      "Name",
+      "Letters",
       "Unlock_Block",
-      "Blocks_Remaining",
+      "Blocks_Left",
       "Days_Left",
       "Rarity_Grade",
       "Rarity_Score",
       "Status",
-      "Est_Etch_Sats",
-      "Est_Etch_USD",
+      "Est_Cost_Sats",
+      "Est_Cost_USD",
     ];
     const lines = sortedRows.map((r) =>
       [
@@ -175,7 +175,7 @@ export default function BulkScannerPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `etchpad-bulk-scan-${Date.now()}.csv`;
+    a.download = `etchpad-names-${Date.now()}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -188,14 +188,14 @@ export default function BulkScannerPage() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-widest text-[#FF4A1C] font-semibold">
-            BOUNDED-CONCURRENCY HIRO BATCH RADAR
+            CHECK A LIST OF NAMES AT ONCE
           </div>
           <h1 className="mt-1 text-[24px] sm:text-[32px] font-bold tracking-[-0.025em]">
-            50-Name Bulk Scanner
+            50-Name Bulk Checker
           </h1>
           <p className="mt-1 text-[13.5px] text-[var(--ep-secondary)]">
-            Paste up to 50 Bitcoin Rune tickers for simultaneous ord unlock height computation,
-            rarity scoring, live Hiro availability checks, and CSV export.
+            Paste up to 50 names separated by commas or spaces to compare when each one unlocks,
+            how rare it is, and whether it&apos;s still open.
           </p>
         </div>
 
@@ -206,7 +206,7 @@ export default function BulkScannerPage() {
             className="inline-flex items-center gap-2 h-10 px-4 rounded-full ep-app-surface border hover:border-[#FF4A1C] font-mono text-[12px] font-semibold transition self-start sm:self-auto"
           >
             <Download className="w-3.5 h-3.5 text-[#FF4A1C]" />
-            <span>Export CSV ({sortedRows.length})</span>
+            <span>Download Spreadsheet ({sortedRows.length})</span>
           </button>
         )}
       </div>
@@ -215,7 +215,9 @@ export default function BulkScannerPage() {
       <div className="rounded-[16px] ep-app-surface border p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-[11.5px] text-[var(--ep-muted)] mr-1">Presets:</span>
+            <span className="font-mono text-[11.5px] text-[var(--ep-muted)] mr-1">
+              Quick lists:
+            </span>
             {Object.entries(PRESETS).map(([label, list]) => (
               <button
                 key={label}
@@ -233,7 +235,7 @@ export default function BulkScannerPage() {
           </div>
 
           <span className="font-mono text-[11.5px] text-[var(--ep-muted)]">
-            {parsedList.length} / 50 tickers
+            {parsedList.length} / 50 names
           </span>
         </div>
 
@@ -241,7 +243,7 @@ export default function BulkScannerPage() {
           rows={3}
           value={input}
           onChange={(e) => setInput(e.target.value.toUpperCase())}
-          placeholder="Paste 1 to 50 names separated by commas or newlines (e.g. ZZZZ, ZERO, SATS, PEPE, DOGE)…"
+          placeholder="Type or paste 1 to 50 names separated by commas or new lines (e.g. ZZZZ, ZERO, SATS, PEPE, DOGE)…"
           className="w-full p-3.5 rounded-xl ep-app-track border font-mono text-[13px] leading-relaxed focus:outline-none focus:border-[#FF4A1C]"
         />
 
@@ -260,7 +262,9 @@ export default function BulkScannerPage() {
             className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#FF4A1C] hover:bg-[#E63E12] text-white font-semibold text-[13.5px] transition disabled:opacity-50"
           >
             <Layers className="w-4 h-4" />
-            <span>{scanning ? "Scanning Mainnet & Hiro…" : `Scan ${parsedList.length} Names`}</span>
+            <span>
+              {scanning ? "Checking all names…" : `Check ${parsedList.length} Names`}
+            </span>
           </button>
         </div>
       </div>
@@ -278,7 +282,7 @@ export default function BulkScannerPage() {
                       onClick={() => toggleSort("name")}
                       className="inline-flex items-center gap-1 hover:text-[var(--ep-ink)]"
                     >
-                      Ticker <ArrowUpDown className="w-3 h-3" />
+                      Name <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
                   <th className="py-3 px-4">
@@ -290,14 +294,14 @@ export default function BulkScannerPage() {
                       Unlock Block <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
-                  <th className="py-3 px-4">Days Left</th>
+                  <th className="py-3 px-4">Time Left</th>
                   <th className="py-3 px-4">
                     <button
                       type="button"
                       onClick={() => toggleSort("rarityScore")}
                       className="inline-flex items-center gap-1 hover:text-[var(--ep-ink)]"
                     >
-                      Grade <ArrowUpDown className="w-3 h-3" />
+                      Rarity <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
                   <th className="py-3 px-4">
@@ -306,7 +310,7 @@ export default function BulkScannerPage() {
                       onClick={() => toggleSort("status")}
                       className="inline-flex items-center gap-1 hover:text-[var(--ep-ink)]"
                     >
-                      Hiro Status <ArrowUpDown className="w-3 h-3" />
+                      Availability <ArrowUpDown className="w-3 h-3" />
                     </button>
                   </th>
                   <th className="py-3 px-4">Est. Cost</th>
@@ -323,8 +327,8 @@ export default function BulkScannerPage() {
                     <td className="py-3 px-4 text-[var(--ep-secondary)]">
                       {row.daysLeft !== null
                         ? row.daysLeft > 0
-                          ? `${row.daysLeft}d (${row.countdownLabel})`
-                          : "0d (Live)"
+                          ? `${row.daysLeft} days (${row.countdownLabel})`
+                          : "Available now"
                         : "—"}
                     </td>
                     <td className="py-3 px-4">
@@ -335,25 +339,25 @@ export default function BulkScannerPage() {
                             : "ep-app-track border"
                         }`}
                       >
-                        {row.grade} ({row.rarityScore})
+                        Grade {row.grade}
                       </span>
                     </td>
                     <td className="py-3 px-4">
                       {row.status === "TAKEN" && (
-                        <span className="text-[#71717A] font-semibold">TAKEN</span>
+                        <span className="text-[#71717A] font-semibold">ALREADY TAKEN</span>
                       )}
                       {row.status === "UNLOCKED" && (
-                        <span className="text-[#22C55E] font-semibold">UNLOCKED</span>
+                        <span className="text-[#22C55E] font-semibold">OPEN NOW</span>
                       )}
                       {row.status === "LOCKED" && (
-                        <span className="text-[#FF521B] font-semibold">LOCKED</span>
+                        <span className="text-[#FF521B] font-semibold">UNLOCKS SOON</span>
                       )}
                       {row.status === "UNKNOWN" && (
-                        <span className="text-[var(--ep-muted)]">UNKNOWN</span>
+                        <span className="text-[var(--ep-muted)]">UNLOCKED TIER</span>
                       )}
                     </td>
                     <td className="py-3 px-4 text-[var(--ep-secondary)]">
-                      {row.estimatedUsd !== null ? `$${row.estimatedUsd.toFixed(2)}` : "—"}
+                      {row.estimatedUsd !== null ? `~$${row.estimatedUsd.toFixed(2)}` : "—"}
                     </td>
                     <td className="py-3 px-4 text-right">
                       {row.status === "TAKEN" ? (
@@ -363,14 +367,14 @@ export default function BulkScannerPage() {
                           rel="noopener noreferrer"
                           className="text-[var(--ep-muted)] hover:underline"
                         >
-                          Market
+                          View Market
                         </a>
                       ) : (
                         <Link
                           href={`/app/studio?name=${encodeURIComponent(row.name)}`}
                           className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FF4A1C]/15 text-[#FF4A1C] hover:bg-[#FF4A1C] hover:text-white font-semibold transition"
                         >
-                          Queue <ArrowRight className="w-3 h-3" />
+                          Reserve <ArrowRight className="w-3 h-3" />
                         </Link>
                       )}
                     </td>

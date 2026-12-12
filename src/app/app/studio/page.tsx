@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowRight,
@@ -42,14 +42,13 @@ const PRESET_SYMBOLS = ["Ø", "⚡", "◈", "₿", "✦", "❖"];
 
 function StudioPageContent() {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const queryClient = useQueryClient();
   const { wallet, setWalletModalOpen, network, ownerId } = useEtchPad();
   const { data: btcStatus } = useBitcoinStatus();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [rawName, setRawName] = useState("ZERO");
-  const [spacersMask, setSpacersMask] = useState<number>(0b111); // Z•E•R•O
+  const [spacersMask, setSpacersMask] = useState<number>(0b111);
   const [symbol, setSymbol] = useState("Ø");
   const [divisibility, setDivisibility] = useState(2);
   const [launchMode, setLaunchMode] = useState<LaunchMode>("premine");
@@ -69,7 +68,6 @@ function StudioPageContent() {
   const [signedPsbtResult, setSignedPsbtResult] = useState<string | null>(null);
   const [queuedOrderId, setQueuedOrderId] = useState<string | null>(null);
 
-  // Hydrate from ?name= query parameter
   useEffect(() => {
     const paramName = searchParams.get("name");
     if (paramName && isValidRuneName(paramName)) {
@@ -88,7 +86,6 @@ function StudioPageContent() {
   const clean = cleanRuneName(rawName);
   const nameValid = isValidRuneName(clean);
 
-  // Check Hiro existence for chosen name
   useEffect(() => {
     if (!nameValid) {
       setHiroTaken(false);
@@ -241,7 +238,7 @@ function StudioPageContent() {
       });
       const json = await res.json();
       if (!res.ok) {
-        throw new Error(json.error || "Failed to arm queue order");
+        throw new Error(json.error || "Failed to save reservation");
       }
       setQueuedOrderId(json.order.id);
       await queryClient.invalidateQueries({ queryKey: ["queue-orders"] });
@@ -258,11 +255,15 @@ function StudioPageContent() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-widest text-[#FF4A1C] font-semibold">
-            TAPROOT COMMIT-REVEAL LAUNCHPAD
+            CREATE OR RESERVE YOUR BITCOIN TOKEN
           </div>
           <h1 className="mt-1 text-[24px] sm:text-[32px] font-bold tracking-[-0.025em]">
-            Launch &amp; Auto-Etch Queue Studio
+            Launch Studio
           </h1>
+          <p className="mt-1 text-[13.5px] text-[var(--ep-secondary)]">
+            Follow the 3 easy steps below to design your token and claim it safely with anti-bot
+            protection.
+          </p>
         </div>
 
         {studioState && (
@@ -281,9 +282,9 @@ function StudioPageContent() {
               countdownLabel: studioState.countdown
                 ? studioState.countdown.blocksRemaining > 0
                   ? `${studioState.countdown.blocksRemaining.toLocaleString()} blks (${studioState.countdown.shortLabel})`
-                  : "Unlocked now"
+                  : "Available now"
                 : `#${studioState.targetBlock.toLocaleString()}`,
-              estimatedDateLabel: "Mainnet schedule",
+              estimatedDateLabel: "Bitcoin schedule",
               etchCostUsd: studioState.cost.totalUsd,
               etchCostSats: studioState.cost.totalSats,
               feeRateSatVb: activeSatVb,
@@ -292,13 +293,13 @@ function StudioPageContent() {
         )}
       </div>
 
-      {/* 3-Step Progressive Flow Indicator with 2px Fiery Orange Step Bar */}
+      {/* 3-Step Progressive Flow Indicator */}
       <div className="rounded-[16px] ep-app-surface border overflow-hidden">
         <div className="grid grid-cols-3 divide-x divide-[var(--ep-border)] font-mono text-[12px]">
           {[
-            { s: 1 as const, label: "1. Configure Rune" },
-            { s: 2 as const, label: "2. Review Runestone & Shield" },
-            { s: 3 as const, label: "3. Sign / Arm Order" },
+            { s: 1 as const, label: "1. Design Token" },
+            { s: 2 as const, label: "2. Choose Speed" },
+            { s: 3 as const, label: "3. Review & Reserve" },
           ].map((item) => (
             <button
               key={item.s}
@@ -328,13 +329,13 @@ function StudioPageContent() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left 7 Columns: Progressive Step Configuration */}
         <div className="lg:col-span-7 space-y-5">
-          {/* STEP 1: Configure Rune */}
+          {/* STEP 1: Design Token */}
           {step === 1 && (
             <div className="rounded-[16px] ep-app-surface border p-5 sm:p-6 space-y-5">
               {/* Target Rune Name */}
               <div>
                 <label className="block text-[13px] font-semibold mb-1.5">
-                  Rune Ticker (1–28 A–Z Letters)
+                  Choose Your Name (Letters A–Z Only)
                 </label>
                 <input
                   type="text"
@@ -355,19 +356,19 @@ function StudioPageContent() {
                   <div className="mt-2.5 flex flex-wrap items-center gap-2 font-mono text-[11.5px]">
                     <span className="px-2.5 py-0.5 rounded-full bg-[#FF4A1C]/15 text-[#FF4A1C] font-bold flex items-center gap-1">
                       <Sparkles className="w-3 h-3" />
-                      GRADE {studioState.rarity.grade}
+                      RARITY {studioState.rarity.grade}
                     </span>
                     {hiroTaken ? (
                       <span className="px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/30">
-                        ALREADY TAKEN ON HIRO
+                        ALREADY CLAIMED BY SOMEONE ELSE
                       </span>
                     ) : studioState.unlockedNow ? (
                       <span className="px-2.5 py-0.5 rounded-full bg-[#22C55E]/15 text-[#22C55E]">
-                        UNLOCKED NOW (#{studioState.targetBlock.toLocaleString()})
+                        OPEN TO CLAIM NOW (#{studioState.targetBlock.toLocaleString()})
                       </span>
                     ) : (
                       <span className="px-2.5 py-0.5 rounded-full ep-app-track border text-[var(--ep-secondary)]">
-                        UNLOCKS AT #{studioState.targetBlock.toLocaleString()}{" "}
+                        UNLOCKS AT BLOCK #{studioState.targetBlock.toLocaleString()}{" "}
                         {studioState.countdown ? `(${studioState.countdown.shortLabel})` : ""}
                       </span>
                     )}
@@ -388,7 +389,7 @@ function StudioPageContent() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[13px] font-semibold mb-1.5">
-                    1-Char Unicode Symbol
+                    Pick a Currency Icon
                   </label>
                   <div className="flex items-center gap-1.5">
                     {PRESET_SYMBOLS.map((sym) => (
@@ -413,7 +414,8 @@ function StudioPageContent() {
                         setSymbol(chars[chars.length - 1] ?? "");
                       }}
                       maxLength={2}
-                      aria-label="Custom symbol"
+                      aria-label="Type your own icon"
+                      title="Or type any 1-character symbol or emoji"
                       className="w-11 h-10 text-center rounded-xl ep-app-track border font-mono text-[16px] focus:outline-none focus:border-[#FF4A1C]"
                     />
                   </div>
@@ -421,7 +423,7 @@ function StudioPageContent() {
 
                 <div>
                   <label className="block text-[13px] font-semibold mb-1.5">
-                    Divisibility (Decimals: {divisibility})
+                    Decimal Places ({divisibility})
                   </label>
                   <input
                     type="range"
@@ -432,17 +434,17 @@ function StudioPageContent() {
                     className="w-full accent-[#FF4A1C] mt-2"
                   />
                   <div className="flex justify-between font-mono text-[10.5px] text-[var(--ep-muted)]">
-                    <span>0 (Integer)</span>
-                    <span>2 (Cents)</span>
-                    <span>8 (Sats)</span>
+                    <span>0 (Whole numbers)</span>
+                    <span>2 (Like $0.00)</span>
+                    <span>8 (Like BTC)</span>
                   </div>
                 </div>
               </div>
 
-              {/* Launch Mode Segmented Pill: 100% Premine vs Open Mint */}
+              {/* Launch Mode Segmented Pill */}
               <div>
                 <label className="block text-[13px] font-semibold mb-2">
-                  Supply Distribution Mode
+                  Who Receives the Tokens?
                 </label>
                 <div className="grid grid-cols-2 p-1 rounded-full ep-app-track border">
                   <button
@@ -457,7 +459,7 @@ function StudioPageContent() {
                         : "text-[var(--ep-secondary)]"
                     }`}
                   >
-                    100% Premine (Full Supply)
+                    Send 100% to My Wallet
                   </button>
                   <button
                     type="button"
@@ -468,14 +470,14 @@ function StudioPageContent() {
                         : "text-[var(--ep-secondary)]"
                     }`}
                   >
-                    Open Mint (Fair Launch)
+                    Public Mint (Anyone Can Mint)
                   </button>
                 </div>
 
                 {launchMode === "premine" ? (
                   <div className="mt-3">
                     <label className="block text-[12px] text-[var(--ep-secondary)] mb-1">
-                      Total Premine Supply (Delivered 100% to your Taproot wallet)
+                      How many total tokens do you want to create? (All sent straight to you)
                     </label>
                     <input
                       type="text"
@@ -488,7 +490,7 @@ function StudioPageContent() {
                   <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-[11.5px] text-[var(--ep-secondary)] mb-1">
-                        Tokens per Mint
+                        Tokens Given Per Mint
                       </label>
                       <input
                         type="text"
@@ -499,7 +501,7 @@ function StudioPageContent() {
                     </div>
                     <div>
                       <label className="block text-[11.5px] text-[var(--ep-secondary)] mb-1">
-                        Max Mint Cap (# of Mints)
+                        Max Total Mints Allowed
                       </label>
                       <input
                         type="text"
@@ -510,7 +512,7 @@ function StudioPageContent() {
                     </div>
                     <div>
                       <label className="block text-[11.5px] text-[var(--ep-secondary)] mb-1">
-                        Optional Creator Premine
+                        Tokens Reserved for You (0 for none)
                       </label>
                       <input
                         type="text"
@@ -521,7 +523,7 @@ function StudioPageContent() {
                     </div>
                     <div>
                       <label className="block text-[11.5px] text-[var(--ep-secondary)] mb-1">
-                        Optional Block Window (OffsetEnd)
+                        How Long Mint Stays Open (144 blocks ≈ 1 day)
                       </label>
                       <input
                         type="text"
@@ -541,22 +543,23 @@ function StudioPageContent() {
                   onClick={() => setStep(2)}
                   className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#FF4A1C] hover:bg-[#E63E12] text-white font-semibold text-[13.5px] transition disabled:opacity-50"
                 >
-                  <span>Continue to Runestone &amp; Shield</span>
+                  <span>Next: Choose Claim Speed</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
           )}
 
-          {/* STEP 2: Review Runestone & Fee Shield */}
+          {/* STEP 2: Choose Speed */}
           {step === 2 && studioState && (
             <div className="rounded-[16px] ep-app-surface border p-5 sm:p-6 space-y-5">
               <div>
                 <h2 className="text-[16px] font-semibold">
-                  Mempool Fee Speed &amp; Anti-Front-Run Parameters
+                  Choose Your Bitcoin Network Speed
                 </h2>
                 <p className="text-[13px] text-[var(--ep-secondary)] mt-0.5">
-                  Hydrated live from Mempool.space recommended Bitcoin fee tiers.
+                  Pick how fast Bitcoin confirms your claim. For popular 4-letter names, we
+                  recommend <strong>Priority Fast</strong>.
                 </p>
               </div>
 
@@ -568,19 +571,19 @@ function StudioPageContent() {
                       id: "economy" as const,
                       title: "Economy",
                       rate: btcStatus?.fees.economy ?? 1.2,
-                      desc: "Low urgency",
+                      desc: "Lowest cost, slower",
                     },
                     {
                       id: "standard" as const,
                       title: "Standard",
                       rate: btcStatus?.fees.standard ?? 2.0,
-                      desc: "Next 1–2 blocks",
+                      desc: "Normal (~10–20 mins)",
                     },
                     {
                       id: "sniper" as const,
-                      title: "Sniper + RBF",
+                      title: "Priority Fast",
                       rate: btcStatus?.fees.sniper ?? 5.0,
-                      desc: "Exact block priority",
+                      desc: "Best for popular names",
                     },
                   ] as const
                 ).map((tier) => (
@@ -603,12 +606,12 @@ function StudioPageContent() {
                 ))}
               </div>
 
-              {/* RBF Max Fee Cap */}
+              {/* Max Fee Safety Limit */}
               {feeTier === "sniper" && (
                 <div className="p-4 rounded-xl ep-app-track border">
                   <div className="flex items-center justify-between font-mono text-[12px] mb-1.5">
-                    <span className="font-semibold">Automated RBF Max Fee Ceiling</span>
-                    <span className="text-[#FF4A1C] font-bold">{maxRbfSatVb} sat/vB cap</span>
+                    <span className="font-semibold">Max Fee Safety Limit</span>
+                    <span className="text-[#FF4A1C] font-bold">Up to {maxRbfSatVb} sat/vB</span>
                   </div>
                   <input
                     type="range"
@@ -619,8 +622,8 @@ function StudioPageContent() {
                     className="w-full accent-[#FF4A1C]"
                   />
                   <p className="mt-1 text-[11.5px] text-[var(--ep-secondary)]">
-                    Worker monitors mempool contention at Block U-1 and bumps Reveal fee if rival
-                    transactions surge, strictly capped at {maxRbfSatVb} sat/vB.
+                    If Bitcoin suddenly gets busy right when your name unlocks, EtchPad can
+                    automatically bump your speed—and will never spend above this limit.
                   </p>
                 </div>
               )}
@@ -630,11 +633,11 @@ function StudioPageContent() {
                 <div>
                   <div className="flex items-center gap-1.5 font-mono text-[12px] font-bold text-[#FF4A1C]">
                     <Coins className="w-3.5 h-3.5" />
-                    <span>$ETCHPAD Holder Discount (Preview / Verification)</span>
+                    <span>$ETCHPAD Holder Discount (0% Service Fee)</span>
                   </div>
                   <p className="mt-0.5 text-[12px] text-[var(--ep-secondary)]">
-                    Waives the 1,500 sat platform fee (0% fee) when holding $ETCHPAD in connected
-                    Taproot wallet.
+                    Turn on to preview your cost with zero EtchPad service fees when holding
+                    $ETCHPAD.
                   </p>
                 </div>
 
@@ -668,14 +671,14 @@ function StudioPageContent() {
                   onClick={() => setStep(3)}
                   className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#FF4A1C] hover:bg-[#E63E12] text-white font-semibold text-[13.5px] transition"
                 >
-                  <span>Proceed to Sign / Arm</span>
+                  <span>Next: Review &amp; Confirm</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
           )}
 
-          {/* STEP 3: Sign / Arm Order */}
+          {/* STEP 3: Review & Reserve */}
           {step === 3 && studioState && (
             <div className="rounded-[16px] ep-app-surface border p-5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--ep-border)]">
@@ -684,8 +687,10 @@ function StudioPageContent() {
                     {studioState.encoded.formattedName} · {symbol}
                   </h2>
                   <p className="text-[12.5px] text-[var(--ep-secondary)]">
-                    Target Unlock #{studioState.targetBlock.toLocaleString()} · Network:{" "}
-                    <span className="font-mono uppercase font-semibold">{network}</span>
+                    Unlocks at Block #{studioState.targetBlock.toLocaleString()} · Mode:{" "}
+                    <span className="font-mono uppercase font-semibold">
+                      {network === "mainnet" ? "Real Bitcoin" : "Free Test Mode"}
+                    </span>
                   </p>
                 </div>
 
@@ -695,7 +700,7 @@ function StudioPageContent() {
                     onClick={() => setWalletModalOpen(true)}
                     className="h-9 px-4 rounded-full ep-app-track border hover:border-[#FF4A1C] text-[12px] font-semibold"
                   >
-                    Connect Xverse / UniSat
+                    Connect Wallet
                   </button>
                 )}
               </div>
@@ -704,8 +709,8 @@ function StudioPageContent() {
                 <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/35 text-[12.5px] text-amber-300 flex items-start gap-2.5">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>
-                    Hiro Runes API reports <strong>{clean}</strong> is already etched on Bitcoin
-                    Mainnet. Choose an unetched ticker or test in Signet Dry-Run mode.
+                    Someone has already claimed <strong>{clean}</strong> on Bitcoin. Go back to Step
+                    1 to pick another name, or switch to Test Mode in the top bar to practice.
                   </span>
                 </div>
               )}
@@ -723,46 +728,44 @@ function StudioPageContent() {
                   <div className="flex items-center gap-2 font-mono text-[13px] font-bold text-[#22C55E]">
                     <Check className="w-4 h-4" />
                     <span>
-                      Armed in Sniper Queue ({queuedOrderId}) for Block #
-                      {studioState.targetBlock.toLocaleString()}!
+                      Success! Reserved for Block #{studioState.targetBlock.toLocaleString()}
                     </span>
                   </div>
                   <p className="text-[12.5px] text-[var(--ep-secondary)]">
-                    Pre-Commit scheduled for Block #
-                    {(studioState.targetBlock - 12).toLocaleString()} (U-12). Track live
-                    confirmation progress in My Queue.
+                    Your private anti-bot reservation is scheduled to begin 2 hours early (at Block
+                    #{(studioState.targetBlock - 12).toLocaleString()}). You can watch or manage it
+                    anytime in <strong>My Queue</strong>.
                   </p>
                   <Link
                     href="/app/queue"
                     className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#22C55E] text-[#0B0A0C] font-semibold text-[12.5px]"
                   >
-                    View in My Queue <ArrowRight className="w-3.5 h-3.5" />
+                    Go to My Queue <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               )}
 
-              {/* Prepared Taproot PSBT Inspector */}
+              {/* Prepared Transaction Details Inspector */}
               {psbtBundle && (
                 <div className="p-4 rounded-xl ep-app-track border space-y-2.5 font-mono text-[11.5px]">
                   <div className="flex items-center justify-between text-[#FF4A1C] font-bold">
                     <span className="flex items-center gap-1.5">
                       <FileCode2 className="w-4 h-4" />
-                      TAPROOT COMMIT + REVEAL PSBT ({psbtBundle.network.toUpperCase()})
+                      BITCOIN TRANSACTION PREVIEW ({psbtBundle.network.toUpperCase()})
                     </span>
-                    <span>nLockTime #{psbtBundle.revealLockTime.toLocaleString()}</span>
+                    <span>Target Block #{psbtBundle.revealLockTime.toLocaleString()}</span>
                   </div>
                   <div>
-                    <div className="text-[var(--ep-muted)]">Hidden Commit P2TR Address:</div>
+                    <div className="text-[var(--ep-muted)]">Private Lock Deposit Address:</div>
                     <div className="break-all font-semibold">{psbtBundle.commitAddress}</div>
                   </div>
                   <div>
                     <div className="text-[var(--ep-muted)]">
-                      Required Commit UTXO Value: {psbtBundle.commitOutputValueSats.toLocaleString()}{" "}
-                      sats
+                      Amount Needed: {psbtBundle.commitOutputValueSats.toLocaleString()} sats
                     </div>
                   </div>
                   <div>
-                    <div className="text-[var(--ep-muted)]">Reveal BIP-174 PSBT (Base64):</div>
+                    <div className="text-[var(--ep-muted)]">Unsigned Wallet Transaction Data:</div>
                     <div className="p-2 rounded bg-black/25 break-all max-h-24 overflow-y-auto text-[10.5px]">
                       {psbtBundle.revealPsbtBase64}
                     </div>
@@ -770,7 +773,7 @@ function StudioPageContent() {
                   <div className="text-[11px] text-[var(--ep-secondary)]">{psbtBundle.note}</div>
                   {signedPsbtResult && (
                     <div className="p-2.5 rounded bg-[#22C55E]/15 border border-[#22C55E]/35 text-[#22C55E]">
-                      ✓ Wallet returned signed PSBT payload ({signedPsbtResult.slice(0, 36)}…)
+                      ✓ Signed by your wallet ({signedPsbtResult.slice(0, 36)}…)
                     </div>
                   )}
                 </div>
@@ -795,8 +798,8 @@ function StudioPageContent() {
                     <FileCode2 className="w-4 h-4 text-[#FF4A1C]" />
                     <span>
                       {studioState.unlockedNow && wallet && !wallet.isPreview
-                        ? "Build & Sign Taproot PSBT"
-                        : "Inspect Taproot PSBT"}
+                        ? "Sign with My Wallet"
+                        : "Preview Transaction"}
                     </span>
                   </button>
 
@@ -809,10 +812,10 @@ function StudioPageContent() {
                     <ShieldCheck className="w-4 h-4" />
                     <span>
                       {submitting
-                        ? "Persisting Order…"
+                        ? "Saving…"
                         : studioState.unlockedNow
-                          ? "Save Launch Order"
-                          : `Arm Sniper for #${studioState.targetBlock.toLocaleString()}`}
+                          ? "Save Claim Order"
+                          : `Reserve for Block #${studioState.targetBlock.toLocaleString()}`}
                     </span>
                   </button>
                 </div>
@@ -830,13 +833,13 @@ function StudioPageContent() {
           )}
         </div>
 
-        {/* Right 5 Columns: Live LEB128 Runestone OP_RETURN Payload Builder */}
+        {/* Right 5 Columns: Live Token Summary & Cost */}
         <div className="lg:col-span-5">
           {studioState ? (
             <RunestonePreview encoded={studioState.encoded} cost={studioState.cost} />
           ) : (
             <div className="p-6 rounded-[16px] ep-app-surface border text-center text-[13.5px] text-[var(--ep-muted)]">
-              Enter a valid A–Z Rune name to compile its live LEB128 Runestone OP_RETURN script.
+              Type a name using letters A–Z on the left to see your live token preview and cost.
             </div>
           )}
         </div>

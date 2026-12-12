@@ -168,9 +168,9 @@ export async function downloadUnlockCardPng(payload: UnlockCardPayload): Promise
   // Center Eyebrow Pill
   const statusHeadline =
     payload.status === "TAKEN"
-      ? `ALREADY ETCHED ON BITCOIN · UNLOCKED #${payload.unlockBlock.toLocaleString()}`
+      ? `ALREADY CLAIMED ON BITCOIN · BLOCK #${payload.unlockBlock.toLocaleString()}`
       : payload.status === "UNLOCKED"
-        ? `UNLOCKED NOW ON BITCOIN · BLOCK #${payload.unlockBlock.toLocaleString()}`
+        ? `AVAILABLE NOW ON BITCOIN · BLOCK #${payload.unlockBlock.toLocaleString()}`
         : `UNLOCKS AT BLOCK #${payload.unlockBlock.toLocaleString()}`;
 
   ctx.font = "600 24px 'Geist Mono', ui-monospace, monospace";
@@ -209,7 +209,7 @@ export async function downloadUnlockCardPng(payload: UnlockCardPayload): Promise
   ctx.font = "500 26px Geist, Inter, system-ui, sans-serif";
   ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
   ctx.fillText(
-    "Exact ordinals/ord Base-26 Unlock Math · 6-Block Taproot Commit Shield",
+    "One-of-a-Kind 4-Letter Bitcoin Name · Protected Against Sniper Bots",
     W / 2,
     538
   );
@@ -228,20 +228,20 @@ export async function downloadUnlockCardPng(payload: UnlockCardPayload): Promise
 
   const cols = [
     {
-      label: "TARGET BLOCK",
+      label: "UNLOCK BLOCK",
       value: `#${payload.unlockBlock.toLocaleString()}`,
     },
     {
-      label: "COUNTDOWN",
+      label: "TIME LEFT",
       value: payload.countdownLabel,
     },
     {
-      label: "LIVE ETCH COST",
-      value: `$${payload.etchCostUsd.toFixed(2)} (${payload.etchCostSats.toLocaleString()} sats)`,
+      label: "COST TO CLAIM",
+      value: `~$${payload.etchCostUsd.toFixed(2)} (${payload.etchCostSats.toLocaleString()} sats)`,
     },
     {
       label: "LAUNCHPAD",
-      value: "etchpad.xyz · $ETCHPAD",
+      value: "etchpad.vercel.app · $ETCHPAD",
     },
   ];
 

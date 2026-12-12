@@ -30,7 +30,7 @@ export function HeroBookend() {
             <button
               type="button"
               onClick={handleCopyCa}
-              title="Click to copy public address"
+              title="Click to copy contract address"
               className="inline-flex items-center gap-2 max-w-full px-3.5 py-1.5 rounded-full bg-[#0B0A0C]/60 hover:bg-[#0B0A0C]/78 backdrop-blur-md border border-white/30 text-white text-[11px] sm:text-[12.5px] font-pixel tracking-[0.02em] transition cursor-pointer"
             >
               <span className="w-1.5 h-1.5 rounded-none bg-[#22C55E] shrink-0 shadow-[0_0_8px_#22C55E]" />
@@ -56,13 +56,13 @@ export function HeroBookend() {
 
           {/* Readable Vercel Geist Pixel Square Headline */}
           <h1 className="mt-4 sm:mt-5 max-w-[800px] mx-auto font-pixel text-[26px] sm:text-[42px] lg:text-[50px] leading-[1.14] sm:leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_2px_16px_rgba(11,10,12,0.22)]">
-            Own 4-letter names on Bitcoin, etched forever.
+            Claim 4-letter names on Bitcoin, yours forever.
           </h1>
 
-          {/* Refined Executive Pixel Caption */}
+          {/* Simple, Beginner-Friendly Pixel Caption */}
           <p className="mt-3 sm:mt-4 max-w-[620px] mx-auto font-pixel text-[12.5px] sm:text-[15px] leading-[1.55] tracking-[-0.005em] text-white/95 drop-shadow-[0_1px_10px_rgba(11,10,12,0.18)]">
-            Deterministic ordinals/ord unlock scheduling and zero-leak Taproot commit-reveal
-            execution for exact-block Bitcoin L1 issuance.
+            Unique 4-letter token names unlock on Bitcoin every 10 minutes starting at Block
+            980,000. Search any name below to see when it unlocks and reserve it before bots do.
           </p>
 
           {/* Balanced Live Instant Name Checker */}

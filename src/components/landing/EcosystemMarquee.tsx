@@ -3,13 +3,13 @@ import React from "react";
 const VENUES = [
   { name: "Xverse", tag: "WALLET" },
   { name: "UniSat", tag: "WALLET & MARKET" },
-  { name: "Leather", tag: "TAPROOT" },
-  { name: "OKX Wallet", tag: "DEX & WALLET" },
-  { name: "Magic Eden", tag: "RUNES MARKET" },
-  { name: "DotSwap", tag: "RUNES AMM" },
+  { name: "Leather", tag: "WALLET" },
+  { name: "OKX Wallet", tag: "WALLET & DEX" },
+  { name: "Magic Eden", tag: "MARKETPLACE" },
+  { name: "DotSwap", tag: "INSTANT SWAP" },
   { name: "Ordiscan", tag: "EXPLORER" },
-  { name: "Hiro API", tag: "INDEXER" },
-  { name: "Mempool.space", tag: "TELEMETRY" },
+  { name: "Hiro API", tag: "LIVE DATA" },
+  { name: "Mempool.space", tag: "BITCOIN BLOCKS" },
 ];
 
 export function EcosystemMarquee() {
@@ -20,11 +20,11 @@ export function EcosystemMarquee() {
       <div className="px-5 sm:px-10 py-8 sm:py-10 text-center border-b border-[#221F20]">
         <p className="text-[15px] sm:text-[18px] leading-[1.5] tracking-[-0.015em] max-w-[820px] mx-auto">
           <span className="font-semibold text-white">
-            Block <span className="font-mono">980,000 – 997,499</span>:{" "}
-            <span className="font-mono">456,976</span> unique 4-letter Runes.
+            <span className="font-mono">456,976</span> one-of-a-kind 4-letter names unlocking on
+            Bitcoin.
           </span>{" "}
           <span className="text-[#A19B99]">
-            Indexed automatically on major Bitcoin venues.
+            Works automatically with major Bitcoin wallets and marketplaces.
           </span>
         </p>
       </div>

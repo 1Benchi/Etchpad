@@ -30,7 +30,7 @@ export function UnlockCardButton({
       className={`inline-flex items-center gap-2 h-10 px-4 rounded-full ep-app-track border hover:border-[#FF4A1C] font-medium text-[12.5px] transition disabled:opacity-60 ${className}`}
     >
       <Download className="w-3.5 h-3.5 text-[#FF4A1C]" />
-      <span>{busy ? "Generating 1600×900 PNG…" : "Download X Unlock Card"}</span>
+      <span>{busy ? "Saving Share Card…" : "Download Share Card"}</span>
     </button>
   );
 }

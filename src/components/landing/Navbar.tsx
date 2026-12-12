@@ -9,8 +9,8 @@ const NAV_LINKS = [
   { label: "Checker", href: "/app/checker" },
   { label: "Calendar", href: "/app/calendar" },
   { label: "Studio", href: "/app/studio" },
-  { label: "Bulk Scan", href: "/app/bulk" },
-  { label: "Docs", href: "/app/docs" },
+  { label: "Bulk Check", href: "/app/bulk" },
+  { label: "Guide", href: "/app/docs" },
 ];
 
 export function Navbar() {

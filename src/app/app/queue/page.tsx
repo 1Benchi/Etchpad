@@ -34,7 +34,7 @@ export default function QueuePage() {
     queryKey: ["queue-orders", ownerId],
     queryFn: async () => {
       const res = await fetch(`/api/queue?ownerId=${encodeURIComponent(ownerId)}`);
-      if (!res.ok) throw new Error("Failed to load queue");
+      if (!res.ok) throw new Error("Failed to load your reserved names");
       return res.json();
     },
     refetchInterval: 10_000,
@@ -50,7 +50,7 @@ export default function QueuePage() {
     });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      setErrorBanner(body.error || "Unable to cancel order");
+      setErrorBanner(body.error || "Unable to cancel reservation");
       return;
     }
     await queryClient.invalidateQueries({ queryKey: ["queue-orders"] });
@@ -69,7 +69,7 @@ export default function QueuePage() {
     });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      setErrorBanner(body.error || "Unable to update RBF ceiling");
+      setErrorBanner(body.error || "Unable to update max fee limit");
       return;
     }
     setEditingRbfId(null);
@@ -80,27 +80,27 @@ export default function QueuePage() {
     if (order.status === "etched") {
       return (
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#22C55E]/15 text-[#22C55E] font-mono text-[11.5px] font-bold">
-          <CheckCircle2 className="w-3.5 h-3.5" /> Etched
+          <CheckCircle2 className="w-3.5 h-3.5" /> Claimed on Bitcoin
         </span>
       );
     }
     if (order.status === "armed") {
       return (
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4A1C] text-white font-mono text-[11.5px] font-bold">
-          <Lock className="w-3.5 h-3.5" /> Armed for Block #{order.unlockBlock.toLocaleString()}
+          <Lock className="w-3.5 h-3.5" /> Ready for Block #{order.unlockBlock.toLocaleString()}
         </span>
       );
     }
     if (order.status === "pre_committed") {
       return (
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4A1C]/20 text-[#FF4A1C] border border-[#FF4A1C]/40 font-mono text-[11.5px] font-bold">
-          Pre-Committed ({order.commitConfirmations}/6 confs)
+          Private Lock ({order.commitConfirmations}/6 blocks done)
         </span>
       );
     }
     return (
       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ep-app-track border font-mono text-[11.5px] font-semibold">
-        <Clock className="w-3.5 h-3.5 text-[#FF4A1C]" /> Queued (U-12: #
+        <Clock className="w-3.5 h-3.5 text-[#FF4A1C]" /> Reserved (Starts at #
         {order.preCommitTargetBlock.toLocaleString()})
       </span>
     );
@@ -112,18 +112,18 @@ export default function QueuePage() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-widest text-[#FF4A1C] font-semibold">
-            PERSISTED AUTO-ETCH ORDERS
+            TRACK YOUR UPCOMING CLAIMS
           </div>
           <h1 className="mt-1 text-[24px] sm:text-[32px] font-bold tracking-[-0.025em]">
-            My Queue &amp; Launches
+            My Reserved Names &amp; Claims
           </h1>
           <p className="mt-1 text-[13.5px] text-[var(--ep-secondary)]">
-            Scoped to{" "}
+            Saved for{" "}
             <span className="font-mono font-semibold text-[var(--ep-ink)]">
-              {wallet && !wallet.isPreview ? wallet.ordinalsAddress : "Local Preview Session"}
+              {wallet && !wallet.isPreview ? wallet.ordinalsAddress : "Your Browser Preview"}
             </span>
-            . Orders lock automatically at Block <span className="font-mono">U - 14</span> for
-            Taproot pre-commit execution.
+            . You can edit or cancel any reservation up until ~2 hours (14 blocks) before it
+            unlocks.
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export default function QueuePage() {
           className="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-[#FF4A1C] hover:bg-[#E63E12] text-white font-semibold text-[13px] transition self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
-          <span>Queue New Rune</span>
+          <span>Reserve Another Name</span>
         </Link>
       </div>
 
@@ -146,19 +146,19 @@ export default function QueuePage() {
       {/* Orders List */}
       {isLoading ? (
         <div className="p-10 rounded-[16px] ep-app-surface border text-center font-mono text-[13px] text-[var(--ep-muted)]">
-          Loading queued orders…
+          Loading your reserved names…
         </div>
       ) : orders.length === 0 ? (
         <div className="p-10 sm:p-14 rounded-[16px] ep-app-surface border text-center space-y-3">
           <div className="font-mono text-[13px] text-[var(--ep-muted)]">
-            NO QUEUED ORDERS YET
+            NO RESERVED NAMES YET
           </div>
           <h2 className="text-[18px] font-semibold">
-            Arm your first 4-letter Bitcoin Rune snipe
+            You haven&apos;t reserved any 4-letter names yet
           </h2>
           <p className="text-[13.5px] text-[var(--ep-secondary)] max-w-[460px] mx-auto">
-            Browse 270+ curated 4-letter drops or configure a custom ticker in Launch Studio to
-            schedule a U-12 Taproot Commit Shield.
+            Pick a name from the 4-Letter Drop Calendar or design your own token in Launch Studio
+            to see it listed here.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
             <Link
@@ -171,7 +171,7 @@ export default function QueuePage() {
               href="/app/calendar"
               className="h-10 px-5 rounded-full ep-app-track border font-medium text-[13px] inline-flex items-center"
             >
-              Browse Drop Calendar
+              View Drop Calendar
             </Link>
           </div>
         </div>
@@ -204,11 +204,11 @@ export default function QueuePage() {
                       </span>
                     </div>
                     <div className="mt-1 font-mono text-[12px] text-[var(--ep-secondary)]">
-                      Target Block #{order.unlockBlock.toLocaleString()}{" "}
+                      Unlocks at Block #{order.unlockBlock.toLocaleString()}{" "}
                       {cd
                         ? cd.blocksRemaining > 0
-                          ? `· ${cd.blocksRemaining.toLocaleString()} blks left (${cd.shortLabel})`
-                          : "· Unlock window reached"
+                          ? `· ${cd.shortLabel} left (${cd.blocksRemaining.toLocaleString()} blocks)`
+                          : "· Unlock time reached"
                         : ""}
                     </div>
                   </div>
@@ -219,37 +219,37 @@ export default function QueuePage() {
                 {/* Telemetry Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-xl ep-app-track border font-mono text-[12px]">
                   <div>
-                    <div className="text-[10.5px] text-[var(--ep-muted)]">LAUNCH MODE</div>
+                    <div className="text-[10.5px] text-[var(--ep-muted)]">WHO GETS TOKENS</div>
                     <div className="font-semibold mt-0.5">
-                      {order.launchMode === "premine" ? "100% Premine" : "Open Mint"}
+                      {order.launchMode === "premine" ? "100% To You" : "Public Mint"}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10.5px] text-[var(--ep-muted)]">FEE / MAX RBF</div>
+                    <div className="text-[10.5px] text-[var(--ep-muted)]">SPEED / MAX LIMIT</div>
                     <div className="font-semibold mt-0.5">
                       {order.targetSatVb} → {order.maxRbfSatVb} sat/vB
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10.5px] text-[var(--ep-muted)]">EST. TOTAL</div>
+                    <div className="text-[10.5px] text-[var(--ep-muted)]">EST. TOTAL COST</div>
                     <div className="font-semibold mt-0.5 text-[#22C55E]">
-                      {order.estimatedTotalSats.toLocaleString()} sats (~$
-                      {order.estimatedTotalUsd.toFixed(2)})
+                      ~${order.estimatedTotalUsd.toFixed(2)} (
+                      {order.estimatedTotalSats.toLocaleString()} sats)
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10.5px] text-[var(--ep-muted)]">RECIPIENT</div>
+                    <div className="text-[10.5px] text-[var(--ep-muted)]">DELIVERY WALLET</div>
                     <div className="font-semibold mt-0.5 truncate" title={order.walletAddress}>
                       {order.walletAddress}
                     </div>
                   </div>
                 </div>
 
-                {/* Inline RBF Editor */}
+                {/* Inline Max Fee Editor */}
                 {editingRbfId === order.id && (
                   <div className="p-3.5 rounded-xl ep-app-track border flex flex-wrap items-center justify-between gap-3 font-mono text-[12px]">
                     <div className="flex items-center gap-3">
-                      <span>Max RBF Ceiling:</span>
+                      <span>Max Fee Safety Limit:</span>
                       <input
                         type="number"
                         min={Math.ceil(order.targetSatVb)}
@@ -279,26 +279,26 @@ export default function QueuePage() {
                   </div>
                 )}
 
-                {/* Expandable Runestone OP_RETURN Hex Preview */}
+                {/* Expandable Token Data Preview */}
                 {isExpanded && (
                   <div className="p-3.5 rounded-xl ep-app-track border space-y-2 font-mono text-[11.5px]">
                     <div className="text-[var(--ep-muted)]">
-                      ENCODED RUNESTONE OP_RETURN HEX (0x6a5d…)
+                      AUTO-GENERATED BITCOIN TOKEN CODE
                     </div>
                     <div className="p-2.5 rounded ep-app-surface border break-all">
                       <span className="text-[#FF4A1C] font-bold">6a5d</span>
                       <span>{order.runestoneHex.slice(4)}</span>
                     </div>
                     <div className="flex flex-wrap justify-between gap-2 text-[11px] text-[var(--ep-secondary)]">
-                      <span>Taproot Commitment LE: 0x{order.commitmentHex}</span>
+                      <span>Private Lock Code: 0x{order.commitmentHex}</span>
                       <span>
-                        Commit TXID: {order.commitTxid ?? "Pending U-12 broadcast"}
+                        Lock Transaction: {order.commitTxid ?? "Scheduled 2 hours before unlock"}
                       </span>
                     </div>
                   </div>
                 )}
 
-                {/* Bottom Action & 1-Click Post-Launch Marketplace Trading Bar */}
+                {/* Bottom Action & 1-Click Marketplace Trading Bar */}
                 <div className="pt-3 border-t border-[var(--ep-border)] flex flex-wrap items-center justify-between gap-3">
                   {/* 1-Click BTC Marketplace Links */}
                   <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11.5px]">
@@ -343,7 +343,7 @@ export default function QueuePage() {
                       onClick={() => setExpandedId(isExpanded ? null : order.id)}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full ep-app-track border hover:border-[#FF4A1C] transition"
                     >
-                      <span>Runestone Hex</span>
+                      <span>Token Code</span>
                       {isExpanded ? (
                         <ChevronUp className="w-3.5 h-3.5" />
                       ) : (
@@ -360,13 +360,13 @@ export default function QueuePage() {
                       }}
                       title={
                         lockedGuard
-                          ? "Order locked inside U-14 pre-commit execution window"
-                          : "Edit Max RBF Fee Ceiling"
+                          ? "Locked for execution (less than 14 blocks left)"
+                          : "Change your max fee safety limit"
                       }
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full ep-app-track border hover:border-[#FF4A1C] transition disabled:opacity-45"
                     >
                       <SlidersHorizontal className="w-3 h-3" />
-                      <span>Edit RBF</span>
+                      <span>Max Fee</span>
                     </button>
 
                     <button
@@ -375,13 +375,13 @@ export default function QueuePage() {
                       onClick={() => handleDelete(order.id)}
                       title={
                         lockedGuard
-                          ? "Cancellation locked inside U-14 pre-commit window"
-                          : "Cancel queued order"
+                          ? "Cannot cancel within 2 hours of unlock"
+                          : "Remove this reservation"
                       }
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 transition disabled:opacity-45"
                     >
                       <Trash2 className="w-3 h-3" />
-                      <span>{lockedGuard ? "Locked (U-14)" : "Cancel"}</span>
+                      <span>{lockedGuard ? "Locked In" : "Cancel"}</span>
                     </button>
                   </div>
                 </div>

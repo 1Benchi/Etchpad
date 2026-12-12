@@ -8,35 +8,35 @@ const FOOTER_COLUMNS = [
       { label: "Name Checker", href: "/app/checker" },
       { label: "4-Letter Calendar", href: "/app/calendar" },
       { label: "Launch Studio", href: "/app/studio" },
-      { label: "My Queue", href: "/app/queue" },
-      { label: "50-Name Bulk Scan", href: "/app/bulk" },
+      { label: "My Reserved Names", href: "/app/queue" },
+      { label: "50-Name Bulk Check", href: "/app/bulk" },
     ],
   },
   {
-    heading: "Protocol",
+    heading: "How It Works",
     links: [
-      { label: "Block 980,000 Spec", href: "/app/docs" },
-      { label: "6-Block Commit Shield", href: "/app/docs#commit-shield" },
-      { label: "Runestone LEB128", href: "/app/docs#runestone" },
-      { label: "Phase 2 Roadmap", href: "/app/docs#roadmap" },
+      { label: "Beginner's Guide", href: "/app/docs" },
+      { label: "Anti-Bot Protection", href: "/app/docs#commit-shield" },
+      { label: "How Tokens Work", href: "/app/docs#runestone" },
+      { label: "Upcoming Features", href: "/app/docs#roadmap" },
     ],
   },
   {
-    heading: "Ecosystem",
+    heading: "Marketplaces",
     links: [
-      { label: "Magic Eden Runes", href: "https://magiceden.io/runes", external: true },
+      { label: "Magic Eden", href: "https://magiceden.io/runes", external: true },
       { label: "UniSat Market", href: "https://unisat.io/runes/market", external: true },
       { label: "Ordiscan Explorer", href: "https://ordiscan.com", external: true },
       { label: "Mempool.space", href: "https://mempool.space", external: true },
     ],
   },
   {
-    heading: "Community",
+    heading: "More",
     links: [
-      { label: "$ETCHPAD Utility", href: "/app/docs#etchpad-token" },
-      { label: "ordinals/ord Reference", href: "https://docs.ordinals.com/runes.html", external: true },
-      { label: "Hiro Runes API", href: "https://docs.hiro.so/bitcoin/runes", external: true },
-      { label: "Sniper Worker Guide", href: "/app/docs#worker" },
+      { label: "$ETCHPAD Perks", href: "/app/docs#etchpad-token" },
+      { label: "Official Runes Guide", href: "https://docs.ordinals.com/runes.html", external: true },
+      { label: "Hiro Data API", href: "https://docs.hiro.so/bitcoin/runes", external: true },
+      { label: "Auto-Claim Worker", href: "/app/docs#worker" },
     ],
   },
 ];
@@ -65,17 +65,17 @@ export function Footer() {
             </Link>
 
             <p className="mt-3.5 text-[13.5px] leading-[1.6] text-[#A19B99] max-w-[340px]">
-              The live 4-letter Bitcoin Runes name checker, curated drop calendar, and 6-block
-              Taproot Commit-Shield launchpad engineered for Block 980,000.
+              Check 4-letter Bitcoin names, track upcoming drops, and claim your own one-of-a-kind
+              Bitcoin token safely starting at Block 980,000.
             </p>
 
             <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#121114] border border-[#221F20] font-mono text-[11px] text-[#A19B99]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-              Non-custodial PSBT · Mainnet &amp; Signet Dry-Run
+              You keep full wallet custody · Live Bitcoin data
             </div>
           </div>
 
-          {/* Right 4 Columns (Reflows cleanly into 2x2 link grid on mobile!) */}
+          {/* Right 4 Columns */}
           <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.heading}>
@@ -113,11 +113,11 @@ export function Footer() {
         {/* Transparency & Copyright Bar */}
         <div className="mt-12 pt-6 border-t border-[#221F20] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-[#6D6765]">
           <p>
-            © {new Date().getFullYear()} EtchPad ($ETCHPAD). Non-custodial Bitcoin Runes software.
-            Live heights &amp; fee rates sourced from Blockstream, Mempool.space &amp; Hiro API.
+            © {new Date().getFullYear()} EtchPad ($ETCHPAD). Self-custodial Bitcoin launchpad. Live
+            block numbers and network fees come directly from Bitcoin mainnet.
           </p>
           <p className="font-mono">
-            Mainnet First Height #840,000 · 4L Window #980,000–#997,499
+            4-Letter Unlock Window: Blocks #980,000–#997,499
           </p>
         </div>
       </div>

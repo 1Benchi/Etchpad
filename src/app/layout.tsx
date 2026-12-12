@@ -7,17 +7,17 @@ import { Providers } from "@/components/providers/Providers";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://etchpad.xyz"),
-  title: "EtchPad ($ETCHPAD) — Live 4-Letter Bitcoin Runes Checker, Calendar & Sniper",
+  title: "EtchPad ($ETCHPAD) — Claim 4-Letter Bitcoin Names Forever",
   description:
-    "Own 4-letter names on Bitcoin, etched forever starting at Block 980,000. Precision ordinals/ord base-26 unlock scheduling and zero-leak Taproot commit-reveal execution.",
+    "Check 4-letter Bitcoin token names, see the exact day they unlock starting at Block 980,000, and claim yours safely without getting beat by bots.",
   icons: {
     icon: "/favicon.png",
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "EtchPad ($ETCHPAD) — 4-Letter Bitcoin Runes Launchpad",
+    title: "EtchPad ($ETCHPAD) — 4-Letter Bitcoin Name Launchpad",
     description:
-      "Check 4-letter Rune unlock blocks, browse 270+ curated drops, and arm 6-block Commit-Shield auto-etch orders for Block 980,000.",
+      "Search any 4-letter name on Bitcoin, browse 270+ upcoming drops, and reserve your name with automatic anti-bot protection.",
     images: ["/images/block-980k-cascade.png"],
   },
 };

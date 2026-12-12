@@ -37,14 +37,14 @@ function CheckerPageContent() {
       {/* Header */}
       <div>
         <div className="font-mono text-[11px] uppercase tracking-widest text-[#FF4A1C] font-semibold">
-          EXACT ORDINALS/ORD PROTOCOL MATH
+          SEARCH ANY BITCOIN NAME
         </div>
         <h1 className="mt-1 text-[24px] sm:text-[32px] font-bold tracking-[-0.025em]">
-          Instant Name Checker &amp; Rarity Appraiser
+          Instant Name Checker
         </h1>
         <p className="mt-1.5 text-[14px] text-[var(--ep-secondary)] max-w-[680px]">
-          Verify any 1–28 letter Bitcoin Rune name against real-time Hiro mainnet indexers, compute
-          its exact unlock block, grade scarcity, and export a 1600×900 X Unlock Card.
+          Type any word or ticker below (1 to 28 letters) to see if someone already took it, how
+          rare it is, the exact day it unlocks on Bitcoin, and how much it costs to claim.
         </p>
       </div>
 
@@ -58,30 +58,30 @@ function CheckerPageContent() {
         {[
           {
             grade: "S",
-            name: "Grail Tier",
-            desc: "Pure repeating monographs (ZZZZ), 3-letter names, and category-defining tickers (SATS, PEPE, ZERO, GOLD).",
+            name: "Ultra Rare",
+            desc: "Famous crypto tickers (SATS, PEPE, DOGE, GOLD), repeating letters (ZZZZ), and ultra-short 3-letter names.",
           },
           {
             grade: "A",
-            name: "Prime",
-            desc: "Symmetric 4-letter palindromes (NOON, OTTO) and high-demand dictionary brands (WOLF, ZOOM, BOLT).",
+            name: "High Demand",
+            desc: "Clean everyday English words (WOLF, ZOOM, BOLT) and mirror words that read the same backward (NOON).",
           },
           {
             grade: "B",
-            name: "Clean 4L",
-            desc: "Pronounceable 4-letter tickers in the scarce 456,976 Block 980,000–997,499 window.",
+            name: "Clean 4-Letter",
+            desc: "Easy-to-pronounce 4-letter names unlocking during the Block 980,000 window.",
           },
           {
             grade: "C",
             name: "Standard",
-            desc: "Longer 5–28 character phrases and already-unlocked long-form community Runes.",
+            desc: "Longer 5 to 28-letter names and phrases that are already open to claim anytime.",
           },
         ].map((tier) => (
           <div key={tier.grade} className="p-4 rounded-[14px] ep-app-surface border">
             <div className="flex items-center gap-2 font-mono text-[12px] font-bold text-[#FF4A1C]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>
-                GRADE {tier.grade} · {tier.name}
+                RARITY {tier.grade} · {tier.name}
               </span>
             </div>
             <p className="mt-2 text-[12.5px] leading-[1.5] text-[var(--ep-secondary)]">
@@ -91,20 +91,20 @@ function CheckerPageContent() {
         ))}
       </div>
 
-      {/* Verified 17 Reference Unlock Milestones */}
+      {/* Popular Upcoming Name Milestones */}
       <div className="rounded-[16px] ep-app-surface border overflow-hidden">
         <div className="px-5 py-4 border-b border-[var(--ep-border)] flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-[15px] font-semibold flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
-              Verified ordinals/ord Unlock Reference Milestones
+              Popular Upcoming Name Milestones
             </h2>
             <p className="text-[12.5px] text-[var(--ep-secondary)]">
-              Click any milestone ticker to pre-load Launch Studio with its exact target block.
+              Click &quot;Reserve&quot; on any name below to open it directly in Launch Studio.
             </p>
           </div>
           <span className="font-mono text-[11px] text-[var(--ep-muted)]">
-            17 / 17 VITEST VERIFIED
+            EXACT BITCOIN SCHEDULE
           </span>
         </div>
 
@@ -112,11 +112,11 @@ function CheckerPageContent() {
           <table className="w-full text-left border-collapse font-mono text-[12.5px]">
             <thead>
               <tr className="border-b border-[var(--ep-border)] ep-app-track text-[11px] uppercase text-[var(--ep-muted)]">
-                <th className="py-3 px-4">Ticker</th>
-                <th className="py-3 px-4">Tier</th>
-                <th className="py-3 px-4">Exact Unlock Block</th>
-                <th className="py-3 px-4">Pre-Commit (U-12)</th>
-                <th className="py-3 px-4">Grade</th>
+                <th className="py-3 px-4">Name</th>
+                <th className="py-3 px-4">Length</th>
+                <th className="py-3 px-4">Unlocks At Block</th>
+                <th className="py-3 px-4">Private Lock Starts</th>
+                <th className="py-3 px-4">Rarity</th>
                 <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
@@ -127,10 +127,12 @@ function CheckerPageContent() {
                 return (
                   <tr key={name} className="ep-app-hover transition-colors">
                     <td className="py-3 px-4 font-bold">{name}</td>
-                    <td className="py-3 px-4 text-[var(--ep-secondary)]">{name.length}L</td>
+                    <td className="py-3 px-4 text-[var(--ep-secondary)]">
+                      {name.length} letters
+                    </td>
                     <td className="py-3 px-4 font-semibold">#{block.toLocaleString()}</td>
                     <td className="py-3 px-4 text-[var(--ep-secondary)]">
-                      #{(block - 12).toLocaleString()}
+                      #{(block - 12).toLocaleString()} (2 hrs early)
                     </td>
                     <td className="py-3 px-4">
                       <span className="px-2 py-0.5 rounded-full bg-[#FF4A1C]/15 text-[#FF4A1C] font-bold text-[11px]">
@@ -142,7 +144,7 @@ function CheckerPageContent() {
                         href={`/app/studio?name=${encodeURIComponent(name)}`}
                         className="inline-flex items-center gap-1 text-[#FF4A1C] hover:underline font-semibold"
                       >
-                        Queue <ArrowRight className="w-3.5 h-3.5" />
+                        Reserve <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </td>
                   </tr>

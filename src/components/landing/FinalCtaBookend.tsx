@@ -6,17 +6,17 @@ import { ArrowRight } from "lucide-react";
 import { useBitcoinStatus } from "@/lib/hooks/useBitcoinStatus";
 
 const TRUST_ITEMS = [
-  "Block 980,000 Live Schedule",
-  "Exact ordinals/ord BigInt Math",
-  "6-Block Taproot Commit Shield",
-  "Xverse, UniSat, Leather & OKX",
-  "Instant Magic Eden & UniSat Trading",
-  "$ETCHPAD 0% Platform Fee Utility",
+  "4-Letter Bitcoin Names at Block 980,000",
+  "Exact Unlock Dates & Countdown",
+  "6-Block Anti-Bot Protection",
+  "Works with Xverse, UniSat, Leather & OKX",
+  "Trade on Magic Eden & UniSat",
+  "0% Platform Fees with $ETCHPAD",
 ];
 
 export function FinalCtaBookend() {
   const { data: btcStatus } = useBitcoinStatus();
-  const feePill = btcStatus ? `${btcStatus.fees.standard} sat/vB` : "Sub-2 sat/vB";
+  const feePill = btcStatus ? `${btcStatus.fees.standard} sat/vB` : "Low Fees";
   const tickerLoop = [...TRUST_ITEMS, ...TRUST_ITEMS];
 
   return (
@@ -25,7 +25,7 @@ export function FinalCtaBookend() {
         <div className="ep-fiery-bloom" />
         <div className="ep-film-grain" />
 
-        {/* Decorative Floating Angled Glass Runestone Pills (Desktop ONLY — hidden on mobile for zero collision!) */}
+        {/* Decorative Floating Angled Glass Pills (Desktop ONLY) */}
         <div
           style={{ "--ep-rot": "-8deg" } as React.CSSProperties}
           className="hidden lg:flex ep-float-tile absolute top-10 left-10 z-10 px-3.5 py-1.5 rounded-full bg-[#0B0A0C]/40 backdrop-blur-md border border-white/25 font-mono text-[12px] font-bold text-white"
@@ -42,7 +42,7 @@ export function FinalCtaBookend() {
           style={{ "--ep-rot": "6deg", animationDelay: "2.2s" } as React.CSSProperties}
           className="hidden lg:flex ep-float-tile absolute bottom-24 left-14 z-10 px-3.5 py-1.5 rounded-full bg-[#0B0A0C]/40 backdrop-blur-md border border-white/25 font-mono text-[12px] font-bold text-white"
         >
-          ₿ · 6 CONFS SEALED
+          ₿ · BOT-PROOF LOCK
         </div>
         <div
           style={{ "--ep-rot": "-6deg", animationDelay: "1.7s" } as React.CSSProperties}
@@ -53,16 +53,16 @@ export function FinalCtaBookend() {
 
         <div className="relative z-10 px-5 sm:px-10 pt-14 sm:pt-20 pb-12 sm:pb-16 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0B0A0C]/40 backdrop-blur-md border border-white/25 font-mono text-[11.5px] text-white">
-            <span>$ETCHPAD · BITCOIN RUNES LAUNCHPAD</span>
+            <span>$ETCHPAD · BITCOIN 4-LETTER LAUNCHPAD</span>
           </div>
 
           <h2 className="mt-5 max-w-[760px] mx-auto text-[30px] sm:text-[46px] lg:text-[56px] leading-[1.06] font-bold tracking-[-0.035em] text-white">
-            Claim your 4-letter Rune at Block 980,000.
+            Grab your 4-letter Bitcoin name at Block 980,000.
           </h2>
 
           <p className="mt-4 max-w-[560px] mx-auto text-[14.5px] sm:text-[16.5px] leading-[1.55] text-white/90">
-            Verify any ticker in milliseconds, arm a 6-block Taproot Commit Shield, and receive
-            100% unique Bitcoin L1 tokens straight to your wallet.
+            Search any name in seconds, reserve it privately so bots can&apos;t steal it, and
+            receive your tokens directly in your Bitcoin wallet.
           </p>
 
           <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3">

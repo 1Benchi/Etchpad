@@ -16,12 +16,12 @@ import type { RarityGrade } from "@/lib/runes/rarity";
 type FilterTab = "all" | "next_7_days" | DropCategory;
 
 const CATEGORY_TABS: Array<{ id: FilterTab; label: string }> = [
-  { id: "all", label: `All Curated (${CURATED_DROPS.length})` },
-  { id: "next_7_days", label: "Dropping Next 7 Days" },
-  { id: "crypto_tickers", label: "Crypto Tickers" },
-  { id: "english_words", label: "English Words" },
-  { id: "repeating_palindromes", label: "Repeating & Palindromes" },
-  { id: "three_letter_preview", label: "3-Letter Preview (997,500+)" },
+  { id: "all", label: `All Handpicked (${CURATED_DROPS.length})` },
+  { id: "next_7_days", label: "Unlocking Soonest" },
+  { id: "crypto_tickers", label: "Crypto Names" },
+  { id: "english_words", label: "Everyday Words" },
+  { id: "repeating_palindromes", label: "Rare Patterns" },
+  { id: "three_letter_preview", label: "3-Letter Names (Future)" },
 ];
 
 export default function CalendarPage() {
@@ -57,7 +57,6 @@ export default function CalendarPage() {
         if (tipHeight === null) {
           return drop.unlockBlock <= 981_008;
         }
-        // 7 days = ~1,008 blocks; if tip is > 1,008 blocks before 980,000, show upcoming drops up to 981,008 so view is rich & actionable
         const upper = Math.max(tipHeight + 1008, 981_008);
         return drop.unlockBlock >= tipHeight && drop.unlockBlock <= upper;
       }
@@ -72,19 +71,19 @@ export default function CalendarPage() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-widest text-[#FF4A1C] font-semibold">
-            BLOCK 980,000 → 997,499 SCHEDULE
+            UPCOMING BITCOIN NAME SCHEDULE
           </div>
           <h1 className="mt-1 text-[24px] sm:text-[32px] font-bold tracking-[-0.025em]">
-            Curated 4-Letter Drop Calendar
+            4-Letter Drop Calendar
           </h1>
           <p className="mt-1 text-[14px] text-[var(--ep-secondary)]">
-            {CURATED_DROPS.length} high-conviction 4-letter, 5-letter &amp; 3-letter names. Click
-            any row to arm an exact-block order in Launch Studio.
+            Browse {CURATED_DROPS.length} handpicked 4-letter words and tickers. Click any row to
+            claim or reserve that name before it unlocks.
           </p>
         </div>
 
         <div className="font-mono text-[12px] px-3.5 py-2 rounded-full ep-app-surface border self-start sm:self-auto">
-          ~26.11 4L names / block · ~156 / hr
+          ~26 new names every 10 mins
         </div>
       </div>
 
@@ -94,11 +93,11 @@ export default function CalendarPage() {
           <div className="flex items-center gap-2 font-mono text-[12px]">
             <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
             <span className="font-bold">
-              NEXT BLOCK STREAM · #{nextBlockStream.height.toLocaleString()}
+              UNLOCKING IN BLOCK #{nextBlockStream.height.toLocaleString()}
             </span>
             <span className="text-[var(--ep-muted)]">
-              ({nextBlockStream.totalCount.toLocaleString()} unlocking:{" "}
-              {nextBlockStream.firstUnlocked} → {nextBlockStream.lastUnlocked})
+              ({nextBlockStream.totalCount.toLocaleString()} names:{" "}
+              {nextBlockStream.firstUnlocked} to {nextBlockStream.lastUnlocked})
             </span>
           </div>
 
@@ -112,7 +111,7 @@ export default function CalendarPage() {
                   : "text-[var(--ep-secondary)]"
               }`}
             >
-              {tipHeight ? `Tip+1 (#${(tipHeight + 1).toLocaleString()})` : "Live Tip+1"}
+              {tipHeight ? `Next Block (#${(tipHeight + 1).toLocaleString()})` : "Next Block"}
             </button>
             <button
               type="button"
@@ -123,7 +122,7 @@ export default function CalendarPage() {
                   : "text-[var(--ep-secondary)]"
               }`}
             >
-              #980,000 Genesis 4L
+              First 4-Letter Block (#980,000)
             </button>
           </div>
         </div>
@@ -167,7 +166,7 @@ export default function CalendarPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter 270+ tickers or notes (e.g. PEPE, palindrome, gold)…"
+              placeholder="Search names (e.g. PEPE, GOLD, WOLF)…"
               className="w-full h-10 pl-10 pr-4 rounded-full ep-app-surface border text-[13px] focus:outline-none focus:border-[#FF4A1C]"
             />
           </div>
@@ -195,20 +194,20 @@ export default function CalendarPage() {
       {/* Curated Drops Table */}
       <div className="rounded-[16px] ep-app-surface border overflow-hidden">
         <div className="px-4 sm:px-5 py-3 border-b border-[var(--ep-border)] flex items-center justify-between font-mono text-[11.5px] text-[var(--ep-muted)]">
-          <span>SHOWING {filteredDrops.length} CURATED RUNES</span>
-          <span>CLICK ANY ROW TO LAUNCH / QUEUE</span>
+          <span>SHOWING {filteredDrops.length} NAMES</span>
+          <span>CLICK ANY ROW TO CLAIM OR RESERVE</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[var(--ep-border)] ep-app-track font-mono text-[11px] uppercase text-[var(--ep-muted)]">
-                <th className="py-3 px-4">Rune</th>
-                <th className="py-3 px-4 hidden md:table-cell">Thesis / Category</th>
-                <th className="py-3 px-4">Grade</th>
+                <th className="py-3 px-4">Name</th>
+                <th className="py-3 px-4 hidden md:table-cell">Why It&apos;s Popular</th>
+                <th className="py-3 px-4">Rarity</th>
                 <th className="py-3 px-4">Unlock Block</th>
-                <th className="py-3 px-4">Countdown</th>
-                <th className="py-3 px-4 text-right">Studio</th>
+                <th className="py-3 px-4">Time Until Unlock</th>
+                <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--ep-border)] text-[13px]">
@@ -260,7 +259,7 @@ export default function CalendarPage() {
                     <td className="py-3.5 px-4 font-mono text-[12px]">
                       {cd ? (
                         isLive ? (
-                          <span className="text-[#22C55E] font-semibold">Unlocked Window</span>
+                          <span className="text-[#22C55E] font-semibold">Available Now</span>
                         ) : (
                           <div>
                             <span className="inline-flex items-center gap-1 font-semibold">
@@ -268,7 +267,7 @@ export default function CalendarPage() {
                               {cd.shortLabel}
                             </span>
                             <div className="text-[11px] text-[var(--ep-muted)]">
-                              {cd.blocksRemaining.toLocaleString()} blks
+                              {cd.blocksRemaining.toLocaleString()} blocks
                               {estDate
                                 ? ` · ${estDate.toLocaleDateString("en-US", {
                                     month: "short",
@@ -279,13 +278,13 @@ export default function CalendarPage() {
                           </div>
                         )
                       ) : (
-                        <span className="text-[var(--ep-muted)]">Syncing…</span>
+                        <span className="text-[var(--ep-muted)]">Loading…</span>
                       )}
                     </td>
 
                     <td className="py-3.5 px-4 text-right font-mono text-[12px]">
                       <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full ep-app-track border group-hover:border-[#FF4A1C] group-hover:text-[#FF4A1C] font-semibold transition">
-                        {isLive ? "Etch" : "Queue"}
+                        {isLive ? "Claim" : "Reserve"}
                         <ArrowRight className="w-3 h-3" />
                       </span>
                     </td>

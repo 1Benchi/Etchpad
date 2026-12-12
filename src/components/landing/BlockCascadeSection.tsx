@@ -10,26 +10,26 @@ const PARTICIPANTS = [
   {
     icon: Sparkles,
     role: "Creators",
-    title: "Mint memorable 4-letter brands",
-    body: "Design dot-spacers, Unicode symbols, and fair-launch open mint or 100% premine tokenomics in 30 seconds.",
+    title: "Launch clean 4-letter tokens",
+    body: "Pick a memorable 4-letter name, add a symbol, and create your own Bitcoin token in under a minute—no coding needed.",
   },
   {
     icon: Crosshair,
-    role: "Snipers",
-    title: "Arm U-12 Taproot pre-commits",
-    body: "Queue locked grails weeks ahead. EtchPad seals 6 confirmations early and fires nLockTime reveals at U-1.",
+    role: "Early Claimers",
+    title: "Reserve names before unlock day",
+    body: "Spot a great name unlocking next week? Line it up today and EtchPad prepares your private anti-bot lock automatically.",
   },
   {
     icon: TrendingUp,
     role: "Traders",
-    title: "Instant multi-venue liquidity",
-    body: "Every etched Rune is unique forever on Bitcoin L1 and auto-indexed on Magic Eden, UniSat, OKX, and DotSwap.",
+    title: "Trade right away on top markets",
+    body: "Every claimed name is one-of-a-kind forever on Bitcoin and shows up automatically on Magic Eden, UniSat, OKX, and DotSwap.",
   },
   {
     icon: Coins,
     role: "$ETCHPAD Holders",
-    title: "0% platform fee & 50-name radar",
-    body: "Unlock zero platform fee etching, 50-name bulk Hiro scans with CSV export, and priority RBF fee-bumping.",
+    title: "0% platform fees & pro perks",
+    body: "Hold $ETCHPAD to pay zero platform fees, check 50 names at once, and unlock automatic fee-boosting on popular drops.",
   },
 ];
 
@@ -51,20 +51,20 @@ export function BlockCascadeSection() {
       {/* Section Heading */}
       <div className="px-5 sm:px-10 pt-16 sm:pt-24 pb-6 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121114] border border-[#221F20] font-mono text-[11px] uppercase tracking-widest text-[#FFB56B]">
-          <span>BIJECTIVE BASE-26 PROTOCOL ENGINE</span>
+          <span>HOW UNLOCKS WORK</span>
         </div>
 
         <h2 className="mt-4 text-[28px] sm:text-[42px] lg:text-[48px] leading-[1.08] font-bold tracking-[-0.03em] text-white">
-          Exact ord math. Zero guesswork.
+          26 new 4-letter names every 10 minutes.
         </h2>
 
         <p className="mt-3.5 max-w-[630px] mx-auto text-[14.5px] sm:text-[16px] leading-[1.6] text-[#A19B99]">
-          Ported line-for-line from{" "}
-          <span className="font-mono text-white">ordinals/ord (rune.rs)</span> in 128-bit{" "}
-          <span className="font-mono text-white">BigInt</span>. Starting at Block{" "}
-          <span className="font-mono text-white">980,000</span>, ~26.11 four-letter names unlock
-          every 10 minutes from <span className="font-mono text-white">ZZZZ</span> down to{" "}
-          <span className="font-mono text-white">AAAA</span>.
+          Like 4-letter <span className="text-white font-medium">.com</span> domains, every Bitcoin
+          name can only have one owner forever. Starting at Block{" "}
+          <span className="font-mono text-white">980,000</span>, 4-letter names unlock in reverse
+          order from <span className="font-mono text-white">ZZZZ</span> down to{" "}
+          <span className="font-mono text-white">AAAA</span>—and EtchPad tells you the exact block
+          yours goes live.
         </p>
       </div>
 
@@ -85,12 +85,12 @@ export function BlockCascadeSection() {
           <div className="flex items-center gap-2 font-mono text-[11.5px]">
             <span className="w-2 h-2 rounded-full bg-[#FF4A1C] animate-pulse" />
             <span className="uppercase tracking-wider text-white font-semibold">
-              Next Block Stream · #{stream.height.toLocaleString()}
+              Unlocking in Block #{stream.height.toLocaleString()}
             </span>
             <span className="text-[#A19B99]">
-              ({stream.totalCount.toLocaleString()} names unlocking:{" "}
-              <span className="text-white">{stream.firstUnlocked}</span> →{" "}
-              <span className="text-white">{stream.lastUnlocked}</span>)
+              ({stream.totalCount.toLocaleString()} names:{" "}
+              <span className="text-white">{stream.firstUnlocked}</span> to{" "}
+              <span className="text-white">{stream.lastUnlocked}</span> — click any name to claim)
             </span>
           </div>
 
@@ -104,7 +104,7 @@ export function BlockCascadeSection() {
                   : "text-[#A19B99] hover:text-white"
               }`}
             >
-              {btcStatus ? `Live Tip+1 (#${(btcStatus.height + 1).toLocaleString()})` : "Live Tip+1"}
+              {btcStatus ? `Next Block (#${(btcStatus.height + 1).toLocaleString()})` : "Next Block"}
             </button>
             <button
               type="button"
@@ -115,7 +115,7 @@ export function BlockCascadeSection() {
                   : "text-[#A19B99] hover:text-white"
               }`}
             >
-              #980,000 Genesis 4L
+              First 4-Letter Block (#980,000)
             </button>
           </div>
         </div>
@@ -136,7 +136,7 @@ export function BlockCascadeSection() {
       {/* Flush Hairline Header + 4-Column Architectural Strip (0px radius) */}
       <div className="border-t border-[#221F20]">
         <div className="px-5 sm:px-8 py-3 border-b border-[#221F20] font-mono text-[11px] uppercase tracking-widest text-[#6D6765]">
-          BUILT FOR EVERY PARTICIPANT
+          WHO ETCHPAD IS FOR
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#221F20]">

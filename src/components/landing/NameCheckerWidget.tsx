@@ -49,7 +49,6 @@ export function NameCheckerWidget({
 
   const { data: btcStatus } = useBitcoinStatus();
 
-  // Instant zero-latency client-side ord math computation whenever rawInput or activeQuery has valid A-Z chars
   const targetInput = rawInput.trim() || activeQuery.trim();
 
   const computed = useMemo(() => {
@@ -57,7 +56,7 @@ export function NameCheckerWidget({
     const cleaned = cleanRuneName(targetInput);
     if (!cleaned) return null;
     if (!isValidRuneName(targetInput)) {
-      return { valid: false as const, error: "Use 1–28 letters (A–Z) and optional • spacers." };
+      return { valid: false as const, error: "Please enter 1 to 28 letters (A–Z only)." };
     }
     try {
       const parsed = parseSpacedRune(targetInput);
@@ -94,7 +93,6 @@ export function NameCheckerWidget({
     }
   }, [targetInput, btcStatus]);
 
-  // Debounced live Hiro API existence verification
   useEffect(() => {
     if (!computed || !computed.valid) {
       setHiroData(null);
@@ -175,7 +173,7 @@ export function NameCheckerWidget({
         countdownLabel: computed.countdown
           ? computed.countdown.blocksRemaining > 0
             ? `${computed.countdown.blocksRemaining.toLocaleString()} blks (${computed.countdown.shortLabel})`
-            : "Unlocked now"
+            : "Available now"
           : `Block #${computed.block.toLocaleString()}`,
         estimatedDateLabel: computed.estDate
           ? computed.estDate.toLocaleDateString("en-US", {
@@ -183,7 +181,7 @@ export function NameCheckerWidget({
               day: "numeric",
               year: "numeric",
             })
-          : "Mainnet schedule",
+          : "Bitcoin schedule",
         etchCostUsd: computed.cost?.totalUsd ?? 1.45,
         etchCostSats: computed.cost?.totalSats ?? 1450,
         feeRateSatVb: btcStatus?.fees.standard ?? 1.8,
@@ -217,12 +215,12 @@ export function NameCheckerWidget({
                 .slice(0, 38)
             )
           }
-          placeholder="Z•E•R•O"
-          aria-label="Check any 4-letter or Bitcoin Rune name"
+          placeholder="Type a 4-letter name (e.g. Z•E•R•O)"
+          aria-label="Search any 4-letter Bitcoin name"
           className={`flex-1 min-w-0 bg-transparent pl-4 sm:pl-5 pr-2 focus:outline-none ${
             isHero
-              ? "py-2 sm:py-2.5 font-pixel text-[14.5px] sm:text-[16.5px] tracking-[0.06em] text-white placeholder:text-white/45"
-              : "py-2.5 font-mono text-[15px] sm:text-[17px] tracking-[0.06em] text-[var(--ep-ink)] placeholder:text-[var(--ep-muted)]"
+              ? "py-2 sm:py-2.5 font-pixel text-[13.5px] sm:text-[15.5px] tracking-[0.04em] text-white placeholder:text-white/45"
+              : "py-2.5 font-mono text-[14.5px] sm:text-[16.5px] tracking-[0.04em] text-[var(--ep-ink)] placeholder:text-[var(--ep-muted)]"
           }`}
         />
 
@@ -234,19 +232,19 @@ export function NameCheckerWidget({
               : "h-10 sm:h-11 px-4 sm:px-5 bg-[#FF4A1C] text-white hover:bg-[#E63E12] text-[13px] sm:text-[13.5px]"
           }`}
         >
-          <span>Check &amp; Queue</span>
+          <span>Check Name</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </form>
 
-      {/* Quick Preset Pills (compact single row on mobile in hero mode) */}
-      <div className={`${isHero ? "mt-2.5" : "mt-2.5"} flex flex-wrap items-center justify-center gap-1.5`}>
+      {/* Quick Preset Pills */}
+      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
         <span
           className={`text-[10.5px] mr-0.5 ${
             isHero ? "font-pixel text-white/80" : "font-mono text-[var(--ep-muted)]"
           }`}
         >
-          Try:
+          Examples:
         </span>
         {(isHero ? QUICK_PICKS.slice(0, 5) : QUICK_PICKS).map((pick) => (
           <button
@@ -299,7 +297,7 @@ export function NameCheckerWidget({
                 }`}
               >
                 <Sparkles className="w-3 h-3" />
-                GRADE {computed.rarity.grade}
+                RARITY {computed.rarity.grade}
               </span>
             </div>
 
@@ -307,30 +305,30 @@ export function NameCheckerWidget({
             {resolvedBadge === "TAKEN" && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-800 border border-zinc-600 font-mono text-[11.5px] font-semibold text-zinc-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#71717A]" />
-                TAKEN ON-CHAIN
+                ALREADY CLAIMED
               </span>
             )}
             {resolvedBadge === "UNLOCKED" && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#22C55E]/15 border border-[#22C55E]/40 font-mono text-[11.5px] font-semibold text-[#22C55E]">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                UNLOCKED NOW · AVAILABLE
+                OPEN TO CLAIM NOW
               </span>
             )}
             {resolvedBadge === "UNLOCKED_UNVERIFIED" && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 font-mono text-[11.5px] font-semibold text-amber-300">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                UNLOCKED TIER (#{computed.block.toLocaleString()}) · HIRO UNVERIFIED
+                UNLOCKED AT #{computed.block.toLocaleString()}
               </span>
             )}
             {resolvedBadge === "CHECKING" && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 font-mono text-[11.5px] text-zinc-300">
-                Verifying Hiro index…
+                Checking availability…
               </span>
             )}
             {resolvedBadge === "LOCKED" && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF521B]/18 border border-[#FF521B]/45 font-mono text-[11.5px] font-semibold text-[#FFB56B]">
                 <Clock className="w-3.5 h-3.5 text-[#FF521B]" />
-                LOCKED UNTIL #{computed.block.toLocaleString()}
+                UNLOCKS AT BLOCK #{computed.block.toLocaleString()}
               </span>
             )}
           </div>
@@ -339,7 +337,7 @@ export function NameCheckerWidget({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3.5 font-mono">
             <div>
               <div className="text-[10.5px] uppercase tracking-wider text-[#A19B99]">
-                Exact Unlock
+                Unlock Block
               </div>
               <div className="mt-0.5 text-[14px] sm:text-[15px] font-semibold">
                 #{computed.block.toLocaleString()}
@@ -348,20 +346,20 @@ export function NameCheckerWidget({
 
             <div>
               <div className="text-[10.5px] uppercase tracking-wider text-[#A19B99]">
-                Countdown
+                Time Left
               </div>
               <div className="mt-0.5 text-[14px] sm:text-[15px] font-semibold">
                 {computed.countdown
                   ? computed.countdown.blocksRemaining > 0
-                    ? `${computed.countdown.blocksRemaining.toLocaleString()} blks (${computed.countdown.shortLabel})`
-                    : "Live now"
-                  : "Syncing tip…"}
+                    ? `${computed.countdown.shortLabel} (${computed.countdown.blocksRemaining.toLocaleString()} blks)`
+                    : "Available now"
+                  : "Loading…"}
               </div>
             </div>
 
             <div>
               <div className="text-[10.5px] uppercase tracking-wider text-[#A19B99]">
-                Est. Date
+                Expected Date
               </div>
               <div className="mt-0.5 text-[13.5px] sm:text-[14px] font-semibold">
                 {computed.estDate
@@ -370,22 +368,22 @@ export function NameCheckerWidget({
                       day: "numeric",
                       year: "numeric",
                     })
-                  : `${computed.parsed.cleanName.length}L Schedule`}
+                  : `${computed.parsed.cleanName.length}-Letter Tier`}
               </div>
             </div>
 
             <div>
               <div className="text-[10.5px] uppercase tracking-wider text-[#A19B99]">
-                Live Etch Cost
+                Cost to Claim
               </div>
               <div className="mt-0.5 text-[14px] sm:text-[15px] font-semibold text-[#22C55E]">
                 {computed.cost ? (
                   <>
-                    ${computed.cost.totalUsd.toFixed(2)}{" "}
+                    ~${computed.cost.totalUsd.toFixed(2)}{" "}
                     <span className="text-[11px] text-[#A19B99] line-through">$600</span>
                   </>
                 ) : (
-                  "Live fee sync…"
+                  "Calculating…"
                 )}
               </div>
             </div>
@@ -401,7 +399,7 @@ export function NameCheckerWidget({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[12px] font-mono transition"
                 >
-                  Magic Eden <ExternalLink className="w-3 h-3" />
+                  Buy on Magic Eden <ExternalLink className="w-3 h-3" />
                 </a>
                 <a
                   href={`https://unisat.io/runes/market?tick=${computed.parsed.cleanName}`}
@@ -417,7 +415,7 @@ export function NameCheckerWidget({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[12px] font-mono transition"
                 >
-                  Ordiscan <ExternalLink className="w-3 h-3" />
+                  View Info <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
             ) : (
@@ -427,8 +425,8 @@ export function NameCheckerWidget({
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 {resolvedBadge === "UNLOCKED"
-                  ? `Etch ${computed.parsed.formatted} Now`
-                  : `Arm 6-Block Sniper (#${computed.preCommitBlock.toLocaleString()})`}
+                  ? `Claim ${computed.parsed.formatted} Now`
+                  : `Reserve ${computed.parsed.formatted} Before Unlock`}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             )}
@@ -440,7 +438,7 @@ export function NameCheckerWidget({
               className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white/10 hover:bg-white/18 border border-white/15 text-[12px] font-medium transition disabled:opacity-60"
             >
               <Download className="w-3.5 h-3.5 text-[#FFB56B]" />
-              <span>{downloadingCard ? "Rendering PNG…" : "Download X Unlock Card"}</span>
+              <span>{downloadingCard ? "Saving image…" : "Download Share Card"}</span>
             </button>
           </div>
         </div>

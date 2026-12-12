@@ -5,46 +5,46 @@ import { Plus, Minus } from "lucide-react";
 
 const FAQS = [
   {
-    q: "How does the 6-block Commit Shield stop front-running?",
-    a: "Per the official Bitcoin Runes protocol (COMMIT_CONFIRMATIONS = 6), a Rune name cannot be etched in a single public transaction. EtchPad broadcasts a hidden Taproot P2TR Commit TX at Block U - 12 whose Merkle-tweaked public key conceals your target Rune name from mempool observers. After sealing 6 confirmations by Block U - 6, EtchPad broadcasts the pre-signed Reveal TX (nLockTime = U) the instant Block U - 1 mines.",
+    q: "How does EtchPad stop bots from stealing my name?",
+    a: "If you try to claim a valuable name in a single public transaction, bots watching Bitcoin's waiting queue can see the name you want, pay a higher fee, and grab it first. EtchPad uses Bitcoin Runes' built-in 2-step protection: we lock your name privately 12 blocks early (like a sealed envelope nobody can read), wait 6 blocks (~1 hour) for Bitcoin to confirm your spot, and then finish your claim the moment your name unlocks.",
   },
   {
-    q: "How are 4-letter Rune unlock blocks calculated?",
-    a: "EtchPad implements the exact bijective base-26 BigInt formula from ordinals/ord (crates/ordinals/src/rune.rs). Runes activated at Block 840,000 for 13+ character names and unlock one shorter character tier every 17,500 blocks in continuous reverse-alphabetical order. Block 980,000 unlocks ZZZZ down to ZZZA, progressing ~26.11 four-letter names per block until AAAA unlocks at Block 997,499 (followed by ZZZ at 997,500).",
+    q: "Why are 4-letter names unlocking at Block 980,000?",
+    a: "When Bitcoin's official Runes token standard launched in April 2024, short names were locked so insiders couldn't hoard them all on Day 1. Every ~4 months (17,500 blocks), names get one letter shorter. Block 980,000 is the milestone where 4-letter names finally begin unlocking—about 26 new names every 10 minutes, counting backward from ZZZZ down to AAAA.",
   },
   {
-    q: "Why does etching cost ~$1–$2 today vs. ~$600 in April 2024?",
-    a: "During the April 2024 Halving (Block 840,000), Bitcoin mempool fees spiked past 800+ sat/vB, pushing a ~340 vByte Commit + Reveal Rune etch over $600. In low-congestion sub-2 sat/vB mempool regimes, the exact same 2-transaction Taproot Commit + Reveal bundle (~154 vB commit + ~190 vB reveal + 546 sat recipient output) costs roughly 1,200–2,500 sats (~$1.20–$2.50).",
+    q: "Why does claiming a name only cost ~$1–$2 right now?",
+    a: "During the April 2024 launch rush, Bitcoin network fees spiked so high that claiming a name cost over $600. Today, normal Bitcoin network fees are quiet, so locking and claiming a permanent 4-letter name typically costs around $1 to $2 in standard network fees.",
   },
   {
-    q: "What is the difference between 100% Premine and Open Mint?",
-    a: "In 100% Premine mode, the entire supply is minted directly to your Taproot bc1p... wallet inside the Reveal transaction (Terms flag unset). In Open Mint fair-launch mode, you define a per-mint token amount, maximum mint cap, optional creator premine, and optional block window so anyone on Bitcoin can mint units until the cap fills.",
+    q: "What is the difference between 'Keep 100%' and 'Fair Launch'?",
+    a: "If you choose 'Keep 100%', the entire supply of your new token is sent straight to your own Bitcoin wallet when claimed. If you choose 'Fair Launch (Open Mint)', you set how many tokens each person gets per mint and a max limit so anyone in the community can mint your token until it sells out.",
   },
   {
-    q: "What utility does holding $ETCHPAD unlock?",
-    a: "Verified $ETCHPAD holders receive 0% EtchPad platform fees on all Launch Studio etchings and queued sniper orders, unlocked 50-name batch Hiro scanning with CSV export, and priority automated RBF fee-bumping rules during contested grail blocks.",
+    q: "What perks do I get for holding $ETCHPAD?",
+    a: "Holding $ETCHPAD unlocks 0% EtchPad platform fees whenever you create or reserve names, full 50-name bulk checking with CSV downloads, and priority automatic fee-boosting when competing for high-demand 4-letter names.",
   },
   {
-    q: "Where can my Rune be traded once etched?",
-    a: "Every etched Bitcoin Rune is 100% unique forever on Bitcoin L1 (no duplicate tickers exist in Runes) and is automatically detected by standard ord indexers across Magic Eden, UniSat Marketplace, OKX Web3 DEX, DotSwap AMM, and Ordiscan.",
+    q: "Where can I trade my token after I claim it?",
+    a: "Every Bitcoin Rune name is 100% unique—no duplicates can ever exist. As soon as your claim confirms on Bitcoin, your token is automatically recognized and tradable on major Bitcoin marketplaces including Magic Eden, UniSat, OKX Wallet, and DotSwap.",
   },
   {
-    q: "What is coming in the EtchPad Phase 2 Roadmap?",
-    a: "Phase 2 introduces Sealed Priority Slot Auctions for hyper-contested grail drops (PEPE, DOGE, SATS, GOLD), automated Telegram & Discord U-20 block alerts, 100+ UTXO batch fan-out splitters for mint teams, and a real-time U-1 Mempool Contention Monitor.",
+    q: "What new features are coming next?",
+    a: "Our next release adds Telegram & Discord alerts before your favorite names unlock, fair priority slots for famous names like PEPE, SATS, and DOGE, multi-wallet batch tools for communities, and live fee-radar alerts.",
   },
 ];
 
 export function FaqAccordion() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0); // Item 1 expanded by default
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section className="ep-frame border-b border-[#221F20] ep-chisel-tl ep-chisel-tr">
       <div className="px-5 sm:px-10 pt-16 sm:pt-24 pb-10 sm:pb-12 text-center border-b border-[#221F20]">
         <div className="font-mono text-[11px] uppercase tracking-widest text-[#FF4A1C]">
-          PROTOCOL FAQ
+          COMMON QUESTIONS
         </div>
         <h2 className="mt-3 text-[28px] sm:text-[40px] lg:text-[46px] leading-[1.08] font-bold tracking-[-0.03em] text-white">
-          Questions builders ask first.
+          Everything explained in plain English.
         </h2>
       </div>
 

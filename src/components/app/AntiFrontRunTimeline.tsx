@@ -18,10 +18,10 @@ export function AntiFrontRunTimeline({
   return (
     <div className="rounded-[16px] ep-app-surface border p-5">
       <div className="font-mono text-[11px] uppercase tracking-wider text-[#FF4A1C] font-semibold">
-        COMMIT_CONFIRMATIONS = 6 · ANTI-FRONT-RUN SHIELD
+        AUTOMATIC ANTI-BOT PROTECTION
       </div>
       <h3 className="mt-1 text-[15px] font-semibold">
-        3-Stage Taproot Execution Schedule
+        How EtchPad Safely Claims Your Name in 3 Steps
       </h3>
 
       <div className="mt-4 space-y-3 font-mono text-[12px]">
@@ -31,12 +31,12 @@ export function AntiFrontRunTimeline({
           </div>
           <div>
             <div className="font-semibold">
-              Step 1: Hidden Taproot Pre-Commit{" "}
-              {isUnlockedNow ? "(Immediate)" : `(Block #${preCommitBlock.toLocaleString()} · U-12)`}
+              Step 1: Private Reservation{" "}
+              {isUnlockedNow ? "(Starts Right Away)" : `(2 Hours Early · Block #${preCommitBlock.toLocaleString()})`}
             </div>
             <div className="mt-0.5 text-[11.5px] text-[var(--ep-secondary)]">
-              Commits little-endian Rune bytes inside a tweaked P2TR script leaf so zero plaintext
-              leaks to mempool copy-bots.
+              We lock in your request secretly so bots watching Bitcoin cannot see which name you
+              are claiming.
             </div>
           </div>
         </div>
@@ -47,13 +47,14 @@ export function AntiFrontRunTimeline({
           </div>
           <div>
             <div className="font-semibold">
-              Step 2: 6-Block Confirmation Shield{" "}
+              Step 2: 6-Block Safety Wait{" "}
               {isUnlockedNow
-                ? "(6 Mainnet Blocks)"
-                : `(#${preCommitBlock.toLocaleString()} → #${sealedBlock.toLocaleString()})`}
+                ? "(~1 Hour on Bitcoin)"
+                : `(Blocks #${preCommitBlock.toLocaleString()} → #${sealedBlock.toLocaleString()})`}
             </div>
             <div className="mt-0.5 text-[11.5px] text-[var(--ep-secondary)]">
-              Accumulates mandatory 6 on-chain confirmations before the target block opens.
+              Bitcoin confirms your private reservation across 6 blocks, guaranteeing nobody can
+              jump ahead of you.
             </div>
           </div>
         </div>
@@ -64,11 +65,11 @@ export function AntiFrontRunTimeline({
           </div>
           <div className="min-w-0">
             <div className="font-semibold text-[#22C55E]">
-              Step 3: Exact-Block Auto-Reveal{" "}
-              {isUnlockedNow ? "(After 6th Conf)" : `(nLockTime = #${unlockBlock.toLocaleString()})`}
+              Step 3: Instant Claim &amp; Delivery{" "}
+              {isUnlockedNow ? "(After 6th Block)" : `(Block #${unlockBlock.toLocaleString()})`}
             </div>
             <div className="mt-0.5 text-[11.5px] text-[var(--ep-secondary)] truncate">
-              Broadcasts OP_RETURN 0x6a5d reveal delivering tokens straight to{" "}
+              Your new token goes live on Bitcoin and is sent directly to{" "}
               <span className="font-semibold text-[var(--ep-ink)]">{recipientAddress}</span>
             </div>
           </div>

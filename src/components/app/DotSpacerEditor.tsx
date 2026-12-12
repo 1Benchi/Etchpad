@@ -30,9 +30,9 @@ export function DotSpacerEditor({
     <div className="p-4 rounded-[14px] ep-app-track border">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <span className="text-[12.5px] font-semibold">Interactive Dot-Spacer Editor</span>
+          <span className="text-[12.5px] font-semibold">Add Optional Dots Between Letters</span>
           <span className="ml-2 font-mono text-[11px] text-[var(--ep-muted)]">
-            (mask: 0b{spacersMask.toString(2).padStart(Math.max(1, maxSlots), "0")} = {spacersMask})
+            (click between letters)
           </span>
         </div>
 
@@ -43,14 +43,14 @@ export function DotSpacerEditor({
               onClick={() => onChangeMask(fullMask)}
               className="px-2.5 py-1 rounded-full ep-app-surface border hover:border-[#FF4A1C] transition"
             >
-              All •
+              Add All •
             </button>
             <button
               type="button"
               onClick={() => onChangeMask(0)}
               className="px-2.5 py-1 rounded-full ep-app-surface border hover:border-[#FF4A1C] transition"
             >
-              None
+              Remove Dots
             </button>
           </div>
         )}
@@ -70,7 +70,7 @@ export function DotSpacerEditor({
                 <button
                   type="button"
                   onClick={() => toggleBit(idx)}
-                  title={`Toggle • spacer between ${letters[idx]} and ${letters[idx + 1]}`}
+                  title={`Click to add or remove a dot between ${letters[idx]} and ${letters[idx + 1]}`}
                   className={`w-7 h-9 rounded-lg font-mono text-[16px] font-bold flex items-center justify-center border transition ${
                     hasDotAfter
                       ? "bg-[#FF4A1C] text-white border-[#FF4A1C] shadow-[0_0_12px_rgba(255,74,28,0.35)]"
@@ -86,12 +86,12 @@ export function DotSpacerEditor({
       </div>
 
       <div className="mt-2.5 text-[11.5px] font-mono text-[var(--ep-secondary)]">
-        On-chain display:{" "}
+        How it looks in wallets:{" "}
         <span className="font-bold text-[var(--ep-ink)]">
           {formatSpacedRune(cleanName, spacersMask)}
         </span>{" "}
         <span className="text-[var(--ep-muted)]">
-          (Spacers are cosmetic and do not alter unlock block)
+          (Dots are purely visual—they don&apos;t change your unlock date)
         </span>
       </div>
     </div>

@@ -30,8 +30,8 @@ const NAV_ITEMS = [
   { label: "Drop Calendar", href: "/app/calendar", icon: Calendar },
   { label: "Launch Studio", href: "/app/studio", icon: Flame },
   { label: "My Queue", href: "/app/queue", icon: ListOrdered, hasBadge: true },
-  { label: "Bulk Scanner", href: "/app/bulk", icon: Layers },
-  { label: "Roadmap & Docs", href: "/app/docs", icon: BookOpen },
+  { label: "Bulk Checker", href: "/app/bulk", icon: Layers },
+  { label: "Beginner Guide", href: "/app/docs", icon: BookOpen },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -76,7 +76,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const truncatedAddr = wallet
     ? wallet.isPreview
-      ? "Preview Session"
+      ? "Preview Mode"
       : `${wallet.ordinalsAddress.slice(0, 6)}…${wallet.ordinalsAddress.slice(-4)}`
     : "Connect Wallet";
 
@@ -101,7 +101,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
           <Link
             href="/"
-            title="Back to Landing Page"
+            title="Back to Home Page"
             className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--ep-muted)] hover:text-[var(--ep-ink)] transition"
           >
             <ArrowUpLeft className="w-3.5 h-3.5" />
@@ -109,33 +109,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
 
-        {/* Live Mainnet Status Card */}
+        {/* Live Bitcoin Status Card */}
         <div className="mt-3.5 p-3 rounded-[14px] ep-app-track border font-mono text-[11.5px]">
           <div className="flex items-center justify-between pb-2 border-b border-[var(--ep-border)]">
             <span className="flex items-center gap-1.5 font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-              MAINNET LIVE
+              BITCOIN LIVE
             </span>
             <span className="text-[var(--ep-muted)]">
-              {btcStatus ? `#${btcStatus.height.toLocaleString()}` : "Syncing…"}
+              {btcStatus ? `Block #${btcStatus.height.toLocaleString()}` : "Loading…"}
             </span>
           </div>
 
           <div className="mt-2 space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[var(--ep-muted)]">Rec. Fee</span>
+              <span className="text-[var(--ep-muted)]">Network Fee</span>
               <span className="font-semibold">
                 {btcStatus ? `${btcStatus.fees.standard} sat/vB` : "—"}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[var(--ep-muted)]">BTC / USD</span>
+              <span className="text-[var(--ep-muted)]">BTC Price</span>
               <span className="font-semibold">
                 {btcStatus ? `$${btcStatus.btcUsd.toLocaleString()}` : "—"}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[var(--ep-muted)]">Min Unlocked</span>
+              <span className="text-[var(--ep-muted)]">Latest Open</span>
               <span
                 className="font-semibold text-[#FF4A1C] truncate max-w-[105px]"
                 title={btcStatus?.minUnlockedRune}
@@ -144,11 +144,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </span>
             </div>
             <div className="flex items-center justify-between pt-1 border-t border-[var(--ep-border)]">
-              <span className="text-[var(--ep-muted)]">Est. Etch</span>
+              <span className="text-[var(--ep-muted)]">Claim Cost</span>
               <span className="font-semibold text-[#22C55E]">
                 {liveEtchCost ? (
                   <>
-                    ${liveEtchCost.totalUsd.toFixed(2)}{" "}
+                    ~${liveEtchCost.totalUsd.toFixed(2)}{" "}
                     <span className="text-[10px] text-[var(--ep-muted)] line-through">$600</span>
                   </>
                 ) : (
@@ -204,7 +204,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
         <p className="mt-1.5 text-[12px] leading-[1.45] text-[var(--ep-secondary)]">
           Hold <span className="font-mono font-semibold text-[var(--ep-ink)]">$ETCHPAD</span> for
-          0% platform fee, 50-name bulk scans, and priority RBF bumping.
+          0% platform fees, 50-name bulk checks, and priority claim speed.
         </p>
       </div>
     </div>
@@ -275,7 +275,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setNetwork(network === "mainnet" ? "signet" : "mainnet")}
-              title="Toggle Bitcoin Mainnet vs Signet Dry-Run Mode"
+              title="Click to switch between Real Bitcoin (Mainnet) and Free Test Mode (Signet)"
               className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-full ep-app-track border font-mono text-[11.5px] transition hover:border-[#FF4A1C]/50"
             >
               <span
@@ -283,18 +283,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   network === "mainnet" ? "bg-[#22C55E]" : "bg-[#FFB56B]"
                 }`}
               />
-              <span>{network === "mainnet" ? "Bitcoin Mainnet" : "Signet Test"}</span>
+              <span>{network === "mainnet" ? "Bitcoin Mainnet" : "Test Mode"}</span>
             </button>
 
-            {/* 1-Click Dark Obsidian <-> Calm Light Fintech Mode Toggle */}
+            {/* 1-Click Dark <-> Light Mode Toggle */}
             <button
               type="button"
               onClick={toggleAppTheme}
-              title={
-                appTheme === "dark"
-                  ? "Switch to Calm Light Fintech Mode"
-                  : "Switch to Dark Obsidian Mode"
-              }
+              title={appTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
               aria-label="Toggle theme"
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full ep-app-track border flex items-center justify-center text-[var(--ep-secondary)] hover:text-[var(--ep-ink)] transition"
             >
