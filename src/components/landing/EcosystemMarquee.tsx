@@ -25,7 +25,7 @@ export function EcosystemMarquee() {
             <span className="font-mono">456,976</span> unique 4-letter Bitcoin Runes.
           </span>{" "}
           <span className="text-[#A19B99]">
-            Pay in SOL with Phantom — delivered straight to Bitcoin L1 &amp; indexed across top
+            Pay in SOL with Solana — delivered straight to Bitcoin L1 &amp; indexed across top
             venues.
           </span>
         </p>

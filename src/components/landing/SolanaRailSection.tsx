@@ -8,7 +8,7 @@ const COLUMNS = [
   {
     num: "01",
     title: "Pay in SOL, Etch on Bitcoin",
-    body: "No Bitcoin UTXOs or BTC browser wallet required. Pay etch fees in SOL with Phantom or Solflare and enter any bc1p... Taproot receiving address.",
+    body: "No Bitcoin UTXOs or BTC browser wallet required. Pay etch fees in SOL with Solana and enter any bc1p... Taproot receiving address.",
   },
   {
     num: "02",

@@ -220,7 +220,7 @@ export function PrioritySlotCard({
             onClick={() => setVisible(true)}
             className="h-10 px-5 rounded-full bg-[#FF4A1C] hover:bg-[#E63E12] text-white font-semibold text-[12.5px] transition"
           >
-            Connect Phantom to Bid Slot
+            Connect Solana to Bid Slot
           </button>
         ) : (
           <button

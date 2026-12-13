@@ -297,7 +297,7 @@ export default function ProofLedgerPage() {
             >
               <Coins className="w-3.5 h-3.5" />
               <span>
-                Use My Phantom Bag ({holderState.etchpadBalance.toLocaleString()} $ETCHPAD)
+                Use My Solana Bag ({holderState.etchpadBalance.toLocaleString()} $ETCHPAD)
               </span>
             </button>
           )}

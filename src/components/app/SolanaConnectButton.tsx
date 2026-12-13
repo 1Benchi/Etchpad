@@ -30,8 +30,12 @@ export function SolanaConnectButton({ variant = "app" }: SolanaConnectButtonProp
             : "inline-flex items-center gap-1.5 h-8 sm:h-9 px-3.5 rounded-full bg-[#FF4A1C] hover:bg-[#E63E12] text-white text-[12.5px] font-semibold transition"
         }
       >
-        <span className="font-mono text-[#FFB56B]">◎</span>
-        <span>Connect Phantom</span>
+        <img
+          src="/images/solana-coin.png"
+          alt=""
+          className="w-4 h-4 rounded-full object-cover shrink-0"
+        />
+        <span>Connect Solana</span>
       </button>
     );
   }

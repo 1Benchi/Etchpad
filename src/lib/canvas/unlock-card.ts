@@ -255,7 +255,7 @@ export async function downloadUnlockCardPng(payload: UnlockCardPayload): Promise
     },
     {
       label: "LAUNCHPAD",
-      value: "etchpad.vercel.app · $ETCHPAD",
+      value: "etchpad.xyz · $ETCHPAD",
     },
   ];
 

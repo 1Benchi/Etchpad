@@ -28,15 +28,24 @@ export function HeroBookend() {
             <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-85" />
           </Link>
 
-          {/* Readable Vercel Geist Pixel Square Headline */}
-          <h1 className="mt-4 sm:mt-5 max-w-[840px] mx-auto font-pixel text-[25px] sm:text-[42px] lg:text-[50px] leading-[1.14] sm:leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_2px_16px_rgba(11,10,12,0.22)]">
-            Claim 4-letter names on Bitcoin. Powered by Solana.
+          {/* Readable Vercel Geist Pixel Square Headline with 3D Solana Coin replacing "o" in "Solana" */}
+          <h1 className="mt-4 sm:mt-5 max-w-[850px] mx-auto font-pixel text-[25px] sm:text-[42px] lg:text-[50px] leading-[1.14] sm:leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_2px_16px_rgba(11,10,12,0.22)]">
+            Claim 4-letter names on Bitcoin. Powered by{" "}
+            <span className="whitespace-nowrap">
+              S
+              <img
+                src="/images/solana-coin.png"
+                alt="o"
+                className="inline-block w-[0.68em] h-[0.68em] rounded-full object-cover align-[-0.05em] mx-[0.02em] drop-shadow-[0_2px_10px_rgba(11,10,12,0.38)] select-none"
+              />
+              lana.
+            </span>
           </h1>
 
-          {/* Exact Updated Hero Description */}
-          <p className="mt-3 sm:mt-4 max-w-[660px] mx-auto font-pixel text-[12.5px] sm:text-[15px] leading-[1.55] tracking-[-0.005em] text-white/95 drop-shadow-[0_1px_10px_rgba(11,10,12,0.18)]">
-            Claim 4-letter Bitcoin Runes at Block 980,000+ using Solana. Paste any Solana CA, pay
-            etch fees in SOL, lock #1 sniper slots with $ETCHPAD &amp; stack cbBTC.
+          {/* Updated Hero Caption */}
+          <p className="mt-3 sm:mt-4 max-w-[650px] mx-auto font-pixel text-[12.5px] sm:text-[15px] leading-[1.55] tracking-[-0.005em] text-white/95 drop-shadow-[0_1px_10px_rgba(11,10,12,0.18)]">
+            Claim your 4-letter token name on Bitcoin powered by Solana and earn cbBTC for holding
+            $ETCHPAD.
           </p>
 
           {/* Dual-Mode Smart Input (4-Letter Name OR Solana Base58 Mint CA) */}

@@ -162,10 +162,10 @@ export default function DocsPage() {
           <ul className="space-y-2 text-[13.5px] text-[var(--ep-secondary)]">
             <li>
               • <strong>Pay in SOL (No BTC Wallet Needed):</strong> Pay Bitcoin etch fees with
-              Phantom and receive Runes at any <span className="font-mono">bc1p…</span> address.
+              Solana and receive Runes at any <span className="font-mono">bc1p…</span> address.
             </li>
             <li>
-              • <strong>0% Platform Fee + Gold X Card:</strong> Automatic for Phantom wallets
+              • <strong>0% Platform Fee + Gold X Card:</strong> Automatic for Solana wallets
               holding the <span className="font-mono">$ETCHPAD</span> Pro threshold.
             </li>
             <li>

@@ -247,7 +247,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         ) : (
           <p className="mt-1.5 text-[11.5px] leading-[1.45] text-[var(--ep-secondary)]">
             {holderState.mintConfigured
-              ? "Connect Phantom to verify $ETCHPAD for 0% fee & daily cbBTC."
+              ? "Connect Solana to verify $ETCHPAD for 0% fee & daily cbBTC."
               : "Hold $ETCHPAD on Solana for 0% fee, #1 sniper slots & daily cbBTC drops."}
           </p>
         )}

@@ -422,7 +422,7 @@ function StudioPageContent() {
             Launch &amp; Auto-Etch Studio
           </h1>
           <p className="mt-1 text-[13.5px] text-[var(--ep-secondary)]">
-            Configure your 4-letter Bitcoin Rune, pay etch fees in SOL with Phantom (no BTC wallet
+            Configure your 4-letter Bitcoin Rune, pay etch fees in SOL with Solana (no BTC wallet
             required), and lock #1 sniper slots with{" "}
             <span className="font-mono font-semibold">$ETCHPAD</span>.
           </p>
@@ -467,7 +467,7 @@ function StudioPageContent() {
               : "ep-app-track text-[var(--ep-secondary)] hover:text-[var(--ep-ink)]"
             }`}
         >
-          <span>◎ Pay in SOL (Phantom · No BTC Wallet Needed)</span>
+          <span>◎ Pay in SOL (Solana · No BTC Wallet Needed)</span>
         </button>
 
         <button
@@ -606,7 +606,7 @@ function StudioPageContent() {
                         ? "✓ Valid Taproot receiving address — 100% of etched Runes deliver here at unlock."
                         : `Address must start with ${network === "mainnet" ? "bc1p" : "tb1p"
                         } and be 62 characters.`
-                      : "Pay etch fees in SOL with Phantom — no Bitcoin wallet connection or BTC UTXOs needed."}
+                      : "Pay etch fees in SOL with Solana — no Bitcoin wallet connection or BTC UTXOs needed."}
                   </p>
                 </div>
               )}
@@ -1068,7 +1068,7 @@ function StudioPageContent() {
                     >
                       <span>
                         {!solConnected
-                          ? "Connect Phantom to Pay SOL"
+                          ? "Connect Solana to Pay SOL"
                           : `Pay ~${studioState.solQuote?.totalSol ?? "—"} SOL & Arm`}
                       </span>
                     </button>
