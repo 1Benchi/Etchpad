@@ -76,8 +76,7 @@ export function PrioritySlotCard({
 
     if (!isValidTaprootAddress(taprootReceivingAddress, bitcoinNetwork)) {
       setErrMsg(
-        `Enter a valid ${
-          bitcoinNetwork === "mainnet" ? "bc1p..." : "tb1p..."
+        `Enter a valid ${bitcoinNetwork === "mainnet" ? "bc1p..." : "tb1p..."
         } Taproot receiving address first.`
       );
       return;

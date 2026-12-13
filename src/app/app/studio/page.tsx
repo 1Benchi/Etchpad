@@ -463,8 +463,8 @@ function StudioPageContent() {
           type="button"
           onClick={() => setPaymentRail("sol")}
           className={`flex-1 py-2.5 px-4 rounded-xl font-mono text-[12.5px] font-semibold transition flex items-center justify-center gap-2 ${paymentRail === "sol"
-              ? "bg-[#FF4A1C] text-white shadow-sm"
-              : "ep-app-track text-[var(--ep-secondary)] hover:text-[var(--ep-ink)]"
+            ? "bg-[#FF4A1C] text-white shadow-sm"
+            : "ep-app-track text-[var(--ep-secondary)] hover:text-[var(--ep-ink)]"
             }`}
         >
           <span>◎ Pay in SOL (Solana · No BTC Wallet Needed)</span>
@@ -474,8 +474,8 @@ function StudioPageContent() {
           type="button"
           onClick={() => setPaymentRail("btc")}
           className={`flex-1 py-2.5 px-4 rounded-xl font-mono text-[12.5px] font-semibold transition flex items-center justify-center gap-2 ${paymentRail === "btc"
-              ? "bg-[#FF4A1C] text-white shadow-sm"
-              : "ep-app-track text-[var(--ep-secondary)] hover:text-[var(--ep-ink)]"
+            ? "bg-[#FF4A1C] text-white shadow-sm"
+            : "ep-app-track text-[var(--ep-secondary)] hover:text-[var(--ep-ink)]"
             }`}
         >
           <span>₿ Pay in BTC (Xverse / UniSat PSBT)</span>
@@ -495,10 +495,10 @@ function StudioPageContent() {
               type="button"
               onClick={() => nameValid && setStep(item.s)}
               className={`py-3.5 px-3 text-center font-semibold transition ${step === item.s
-                  ? "text-[#FF4A1C] ep-app-track"
-                  : step > item.s
-                    ? "text-[var(--ep-ink)]"
-                    : "text-[var(--ep-muted)]"
+                ? "text-[#FF4A1C] ep-app-track"
+                : step > item.s
+                  ? "text-[var(--ep-ink)]"
+                  : "text-[var(--ep-muted)]"
                 }`}
             >
               {item.label}
@@ -594,10 +594,10 @@ function StudioPageContent() {
                         : "tb1p... (Signet Taproot receiving address)"
                     }
                     className={`w-full h-10 px-3.5 rounded-xl ep-app-surface border font-mono text-[12.5px] focus:outline-none ${taprootInput
-                        ? taprootValid
-                          ? "border-[#22C55E]"
-                          : "border-red-500"
-                        : "focus:border-[#FF4A1C]"
+                      ? taprootValid
+                        ? "border-[#22C55E]"
+                        : "border-red-500"
+                      : "focus:border-[#FF4A1C]"
                       }`}
                   />
                   <p className="text-[11.5px] text-[var(--ep-secondary)]">
@@ -631,8 +631,8 @@ function StudioPageContent() {
                         type="button"
                         onClick={() => setSymbol(sym)}
                         className={`w-9 h-10 rounded-xl font-mono text-[16px] border transition ${symbol === sym
-                            ? "bg-[#FF4A1C] text-white border-[#FF4A1C]"
-                            : "ep-app-track hover:border-[#FF4A1C]"
+                          ? "bg-[#FF4A1C] text-white border-[#FF4A1C]"
+                          : "ep-app-track hover:border-[#FF4A1C]"
                           }`}
                       >
                         {sym}
@@ -684,8 +684,8 @@ function StudioPageContent() {
                       if (premineTokens === "0") setPremineTokens("21000000");
                     }}
                     className={`py-2 px-3 rounded-full text-[12.5px] font-semibold transition ${launchMode === "premine"
-                        ? "bg-[#FF4A1C] text-white"
-                        : "text-[var(--ep-secondary)]"
+                      ? "bg-[#FF4A1C] text-white"
+                      : "text-[var(--ep-secondary)]"
                       }`}
                   >
                     Send 100% to My bc1p Address
@@ -694,8 +694,8 @@ function StudioPageContent() {
                     type="button"
                     onClick={() => setLaunchMode("open_mint")}
                     className={`py-2 px-3 rounded-full text-[12.5px] font-semibold transition ${launchMode === "open_mint"
-                        ? "bg-[#FF4A1C] text-white"
-                        : "text-[var(--ep-secondary)]"
+                      ? "bg-[#FF4A1C] text-white"
+                      : "text-[var(--ep-secondary)]"
                       }`}
                   >
                     Public Mint (Fair Launch)
@@ -819,8 +819,8 @@ function StudioPageContent() {
                       type="button"
                       onClick={() => setFeeTier(tier.id)}
                       className={`p-3.5 rounded-xl border text-left transition ${feeTier === tier.id
-                          ? "border-[#FF4A1C] bg-[#FF4A1C]/10"
-                          : "ep-app-track hover:border-[#FF4A1C]/50"
+                        ? "border-[#FF4A1C] bg-[#FF4A1C]/10"
+                        : "ep-app-track hover:border-[#FF4A1C]/50"
                         }`}
                     >
                       <div className="text-[12px] font-bold">{tier.title}</div>
