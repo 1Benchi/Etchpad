@@ -156,22 +156,27 @@ export default function DocsPage() {
         >
           <div className="flex items-center gap-2 font-mono text-[12px] font-bold text-[#FF4A1C]">
             <Coins className="w-4 h-4" />
-            <span>04 · $ETCHPAD HOLDER PERKS</span>
+            <span>04 · $ETCHPAD SOLANA UTILITY &amp; DAILY cbBTC</span>
           </div>
-          <h3 className="text-[17px] font-bold">Why hold $ETCHPAD?</h3>
+          <h3 className="text-[17px] font-bold">Pay in SOL, Lock #1 Slots &amp; Stack cbBTC</h3>
           <ul className="space-y-2 text-[13.5px] text-[var(--ep-secondary)]">
-            <li>• <strong>0% Service Fees:</strong> Claim and reserve names with zero platform fee.</li>
             <li>
-              • <strong>50-Name Bulk Checker:</strong> Check whole lists of names at once and export
-              spreadsheets.
+              • <strong>Pay in SOL (No BTC Wallet Needed):</strong> Pay Bitcoin etch fees with
+              Phantom and receive Runes at any <span className="font-mono">bc1p…</span> address.
             </li>
             <li>
-              • <strong>Auto-Speed Boost:</strong> Automatically stay ahead if network fees jump
-              during a popular drop.
+              • <strong>0% Platform Fee + Gold X Card:</strong> Automatic for Phantom wallets
+              holding the <span className="font-mono">$ETCHPAD</span> Pro threshold.
             </li>
             <li>
-              • <strong>Priority Access:</strong> Early access to upcoming alert bots and priority
-              drop slots.
+              • <strong>#1 Priority Sniper Slots:</strong> Win contested 4-letter names before{" "}
+              <span className="font-mono">U-14</span> (100% refund + 5% outbid rebate; 50% of
+              winning bid burned forever).
+            </li>
+            <li>
+              • <strong>Daily 00:00 UTC cbBTC Drops:</strong> Protocol service fees + Solana creator
+              fees convert to <span className="font-mono">cbBTC</span> on Solana (24h hold, zero
+              staking, verified at <Link href="/app/proof" className="text-[#FF4A1C] underline">/app/proof</Link>).
             </li>
           </ul>
         </section>

@@ -7,6 +7,7 @@ import { unlockHeight } from "./ord-math";
 import { gradeRuneRarity, RarityGrade } from "./rarity";
 
 export type DropCategory =
+  | "solana_tickers"
   | "crypto_tickers"
   | "english_words"
   | "repeating_palindromes"
@@ -16,6 +17,7 @@ export interface CuratedDrop {
   name: string;
   spacedSuggestion: string;
   category: DropCategory;
+  isSolanaTicker: boolean;
   note: string;
   unlockBlock: number;
   length: number;
@@ -311,7 +313,100 @@ const RAW_SEEDS: RawSeed[] = [
   { name: "APE", category: "three_letter_preview", note: "3-letter primate ticker" },
   { name: "AAA", category: "three_letter_preview", note: "Final 3-letter Rune at #1,014,999!", spaced: "A•A•A" },
   { name: "AI", category: "three_letter_preview", note: "2-letter Artificial Intelligence grail", spaced: "A•I" },
+
+  // === FAMOUS 4-LETTER SOLANA TICKERS (44 entries) ===
+  { name: "BONK", category: "solana_tickers", note: "Flagship Solana dog coin ($BONK)" },
+  { name: "PNUT", category: "solana_tickers", note: "Peanut the Squirrel viral Solana ticker ($PNUT)" },
+  { name: "GOAT", category: "solana_tickers", note: "Goatseus Maximus AI meme ticker ($GOAT)" },
+  { name: "PUMP", category: "solana_tickers", note: "Pump.fun Solana launchpad ticker ($PUMP)" },
+  { name: "GIGA", category: "solana_tickers", note: "Gigachad Solana cult ticker ($GIGA)" },
+  { name: "BOME", category: "solana_tickers", note: "Book of Meme Solana ticker ($BOME)" },
+  { name: "MYRO", category: "solana_tickers", note: "Raj Gokal dog meme ticker ($MYRO)" },
+  { name: "JITO", category: "solana_tickers", note: "Solana MEV & liquid staking protocol ($JTO)" },
+  { name: "PYTH", category: "solana_tickers", note: "Solana high-frequency oracle network ($PYTH)" },
+  { name: "ORCA", category: "solana_tickers", note: "Solana concentrated liquidity DEX ($ORCA)" },
+  { name: "FWOG", category: "solana_tickers", note: "Community Solana frog meme ($FWOG)" },
+  { name: "AURA", category: "solana_tickers", note: "Viral Solana aura mindshare coin ($AURA)" },
+  { name: "FART", category: "solana_tickers", note: "Fartcoin viral AI meme ticker ($FARTCOIN)" },
+  { name: "MOOD", category: "solana_tickers", note: "Moo Deng hippo Solana meme ($MOODENG)" },
+  { name: "TOLY", category: "solana_tickers", note: "Anatoly Yakovenko Solana founder tribute ($TOLY)" },
+  { name: "MERT", category: "solana_tickers", note: "Helius Solana ecosystem meme ($MERT)" },
+  { name: "LOCK", category: "solana_tickers", note: "LOCKIN Solana conviction ticker ($LOCKIN)" },
+  { name: "CHIL", category: "solana_tickers", note: "Chill Guy viral meme ticker ($CHILLGUY)" },
+  { name: "PENG", category: "solana_tickers", note: "Pudgy Penguins Solana ticker ($PENGU)" },
+  { name: "NEUR", category: "solana_tickers", note: "Solana AI copilot agent ticker ($NEUR)" },
+  { name: "POPC", category: "solana_tickers", note: "Popcat billion-dollar Solana cat meme ($POPCAT)" },
+  { name: "SOLA", category: "solana_tickers", note: "Solana 4-letter ecosystem ticker ($SOLA)" },
+  { name: "RAYD", category: "solana_tickers", note: "Raydium Solana AMM liquidity ticker ($RAY)" },
+  { name: "DRFT", category: "solana_tickers", note: "Drift Solana perpetuals DEX ($DRIFT)" },
+  { name: "KMIN", category: "solana_tickers", note: "Kamino Solana lending & liquidity ($KMNO)" },
+  { name: "TNSR", category: "solana_tickers", note: "Tensor Solana NFT marketplace ($TNSR)" },
+  { name: "MEWW", category: "solana_tickers", note: "Cat in a dogs world Solana meme ($MEW)" },
+  { name: "SLER", category: "solana_tickers", note: "Slerf sloth Solana meme ($SLERF)" },
+  { name: "WENX", category: "solana_tickers", note: "Jupiter Wen community airdrop meme ($WEN)" },
+  { name: "ACTX", category: "solana_tickers", note: "Act I AI Prophecy Solana ticker ($ACT)" },
+  { name: "ZERE", category: "solana_tickers", note: "Zerebro Solana AI agent ticker ($ZEREBRO)" },
+  { name: "GRIF", category: "solana_tickers", note: "Griffain Solana agent network ($GRIFFAIN)" },
+  { name: "SWAR", category: "solana_tickers", note: "Swarms multi-agent Solana ticker ($SWARMS)" },
+  { name: "NOSA", category: "solana_tickers", note: "Nosana decentralized GPU grid ($NOS)" },
+  { name: "HNTX", category: "solana_tickers", note: "Helium DePIN wireless network ($HNT)" },
+  { name: "SHDW", category: "solana_tickers", note: "Shadow Drive Solana DePIN storage ($SHDW)" },
+  { name: "MNDE", category: "solana_tickers", note: "Marinade Finance Solana staking ($MNDE)" },
+  { name: "STEP", category: "solana_tickers", note: "Step Finance Solana portfolio hub ($STEP)" },
+  { name: "STAR", category: "solana_tickers", note: "Star Atlas Solana gaming metaverse ($ATLAS)" },
+  { name: "GENE", category: "solana_tickers", note: "Genopets move-to-earn Solana ticker ($GENE)" },
+  { name: "JUPX", category: "solana_tickers", note: "Jupiter Solana super-aggregator ($JUP)" },
+  { name: "METE", category: "solana_tickers", note: "Meteora dynamic liquidity protocol ($MET)" },
+  { name: "HELI", category: "solana_tickers", note: "Helius Solana RPC infrastructure" },
+  { name: "DRIP", category: "solana_tickers", note: "DRiP Solana creator collectibles" },
 ];
+
+const SOLANA_TICKER_SET = new Set([
+  "BONK",
+  "PNUT",
+  "GOAT",
+  "PUMP",
+  "GIGA",
+  "BOME",
+  "MYRO",
+  "JITO",
+  "PYTH",
+  "ORCA",
+  "FWOG",
+  "AURA",
+  "FART",
+  "MOOD",
+  "TOLY",
+  "MERT",
+  "LOCK",
+  "CHIL",
+  "PENG",
+  "NEUR",
+  "POPC",
+  "SOLA",
+  "RAYD",
+  "DRFT",
+  "KMIN",
+  "TNSR",
+  "MEWW",
+  "SLER",
+  "WENX",
+  "ACTX",
+  "ZERE",
+  "GRIF",
+  "SWAR",
+  "NOSA",
+  "HNTX",
+  "SHDW",
+  "MNDE",
+  "STEP",
+  "STAR",
+  "GENE",
+  "JUPX",
+  "METE",
+  "HELI",
+  "DRIP",
+]);
 
 export const CURATED_DROPS: readonly CuratedDrop[] = (() => {
   const seen = new Set<string>();
@@ -327,6 +422,7 @@ export const CURATED_DROPS: readonly CuratedDrop[] = (() => {
       name: seed.name,
       spacedSuggestion: seed.spaced ?? seed.name.split("").join("•"),
       category: seed.category,
+      isSolanaTicker: seed.category === "solana_tickers" || SOLANA_TICKER_SET.has(seed.name),
       note: seed.note,
       unlockBlock: block,
       length: seed.name.length,

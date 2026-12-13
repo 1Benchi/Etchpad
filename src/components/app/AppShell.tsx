@@ -11,6 +11,7 @@ import {
   ListOrdered,
   Layers,
   BookOpen,
+  ShieldCheck,
   Sun,
   Moon,
   Wallet,
@@ -18,18 +19,24 @@ import {
   X,
   Coins,
   ArrowUpLeft,
+  Sparkles,
 } from "lucide-react";
 import { useEtchPad } from "@/components/providers/Providers";
 import { useBitcoinStatus } from "@/lib/hooks/useBitcoinStatus";
+import { useSolanaPrice } from "@/lib/hooks/useSolanaPrice";
+import { useEtchpadBalance } from "@/lib/hooks/useEtchpadBalance";
 import { calculateEtchCost } from "@/lib/runes/fees";
+import { convertEtchCostToSol } from "@/lib/solana/utils";
 import { WalletConnectModal } from "./WalletConnectModal";
+import { SolanaConnectButton } from "./SolanaConnectButton";
 import type { QueuedEtchOrder } from "@/lib/db/queue-store";
 
 const NAV_ITEMS = [
-  { label: "Name Checker", href: "/app/checker", icon: Search },
+  { label: "Name & CA Checker", href: "/app/checker", icon: Search },
   { label: "Drop Calendar", href: "/app/calendar", icon: Calendar },
   { label: "Launch Studio", href: "/app/studio", icon: Flame },
   { label: "My Queue", href: "/app/queue", icon: ListOrdered, hasBadge: true },
+  { label: "cbBTC /proof", href: "/app/proof", icon: ShieldCheck },
   { label: "Bulk Checker", href: "/app/bulk", icon: Layers },
   { label: "Beginner Guide", href: "/app/docs", icon: BookOpen },
 ];
@@ -49,11 +56,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   } = useEtchPad();
 
   const { data: btcStatus } = useBitcoinStatus();
+  const { data: solPrice } = useSolanaPrice();
+  const holderState = useEtchpadBalance();
+
+  const effectiveOwnerId = holderState.solanaAddress || ownerId;
 
   const { data: queueData } = useQuery<{ orders: QueuedEtchOrder[] }>({
-    queryKey: ["queue-orders", ownerId],
+    queryKey: ["queue-orders", effectiveOwnerId],
     queryFn: async () => {
-      const res = await fetch(`/api/queue?ownerId=${encodeURIComponent(ownerId)}`);
+      const res = await fetch(`/api/queue?ownerId=${encodeURIComponent(effectiveOwnerId)}`);
       if (!res.ok) return { orders: [] };
       return res.json();
     },
@@ -67,18 +78,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     ? calculateEtchCost({
         feeRateSatVb: btcStatus.fees.standard,
         btcUsd: btcStatus.btcUsd,
-        holderDiscount: true,
+        holderDiscount: holderState.isHolder,
       })
     : null;
+
+  const liveSolCost =
+    liveEtchCost && solPrice
+      ? convertEtchCostToSol({
+          totalSats: liveEtchCost.totalSats,
+          btcUsd: solPrice.btcUsd,
+          solUsd: solPrice.solUsd,
+        })
+      : null;
 
   const currentNav =
     NAV_ITEMS.find((n) => pathname?.startsWith(n.href)) ?? NAV_ITEMS[2];
 
-  const truncatedAddr = wallet
+  const truncatedBtcAddr = wallet
     ? wallet.isPreview
-      ? "Preview Mode"
-      : `${wallet.ordinalsAddress.slice(0, 6)}…${wallet.ordinalsAddress.slice(-4)}`
-    : "Connect Wallet";
+      ? "BTC Preview"
+      : `${wallet.ordinalsAddress.slice(0, 5)}…${wallet.ordinalsAddress.slice(-4)}`
+    : "BTC (Optional)";
 
   const SidebarContent = (
     <div className="h-full flex flex-col justify-between p-3.5">
@@ -109,33 +129,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
 
-        {/* Live Bitcoin Status Card */}
+        {/* Live Bitcoin + Solana Telemetry Card */}
         <div className="mt-3.5 p-3 rounded-[14px] ep-app-track border font-mono text-[11.5px]">
           <div className="flex items-center justify-between pb-2 border-b border-[var(--ep-border)]">
             <span className="flex items-center gap-1.5 font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-              BITCOIN LIVE
+              BTC × SOL LIVE
             </span>
             <span className="text-[var(--ep-muted)]">
-              {btcStatus ? `Block #${btcStatus.height.toLocaleString()}` : "Loading…"}
+              {btcStatus ? `#${btcStatus.height.toLocaleString()}` : "Loading…"}
             </span>
           </div>
 
           <div className="mt-2 space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[var(--ep-muted)]">Network Fee</span>
+              <span className="text-[var(--ep-muted)]">BTC Fee</span>
               <span className="font-semibold">
                 {btcStatus ? `${btcStatus.fees.standard} sat/vB` : "—"}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[var(--ep-muted)]">BTC Price</span>
+              <span className="text-[var(--ep-muted)]">SOL / USD</span>
               <span className="font-semibold">
-                {btcStatus ? `$${btcStatus.btcUsd.toLocaleString()}` : "—"}
+                {solPrice ? `$${solPrice.solUsd.toLocaleString()}` : "—"}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[var(--ep-muted)]">Latest Open</span>
+              <span className="text-[var(--ep-muted)]">Min Open</span>
               <span
                 className="font-semibold text-[#FF4A1C] truncate max-w-[105px]"
                 title={btcStatus?.minUnlockedRune}
@@ -144,13 +164,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </span>
             </div>
             <div className="flex items-center justify-between pt-1 border-t border-[var(--ep-border)]">
-              <span className="text-[var(--ep-muted)]">Claim Cost</span>
+              <span className="text-[var(--ep-muted)]">Etch in SOL</span>
               <span className="font-semibold text-[#22C55E]">
-                {liveEtchCost ? (
-                  <>
-                    ~${liveEtchCost.totalUsd.toFixed(2)}{" "}
-                    <span className="text-[10px] text-[var(--ep-muted)] line-through">$600</span>
-                  </>
+                {liveSolCost ? (
+                  `~${liveSolCost.totalSol} SOL`
+                ) : liveEtchCost ? (
+                  `~$${liveEtchCost.totalUsd.toFixed(2)}`
                 ) : (
                   "—"
                 )}
@@ -169,7 +188,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileDrawerOpen(false)}
-                className={`h-10 px-3 rounded-xl flex items-center justify-between text-[13.5px] font-medium transition ${
+                className={`h-9.5 py-2 px-3 rounded-xl flex items-center justify-between text-[13px] font-medium transition ${
                   active
                     ? "bg-[#FF4A1C] text-white shadow-sm"
                     : "text-[var(--ep-secondary)] ep-app-hover hover:text-[var(--ep-ink)]"
@@ -196,17 +215,43 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
       </div>
 
-      {/* Bottom $ETCHPAD Utility Card */}
-      <div className="mt-4 p-3.5 rounded-[14px] bg-gradient-to-br from-[#FF4A1C]/14 via-[#FF4A1C]/6 to-transparent border border-[#FF4A1C]/30">
-        <div className="flex items-center gap-1.5 font-mono text-[11.5px] font-bold text-[#FF4A1C]">
-          <Coins className="w-3.5 h-3.5" />
-          <span>$ETCHPAD PERKS</span>
+      {/* Bottom Live $ETCHPAD Solana Holder & cbBTC Status Card */}
+      <Link
+        href="/app/proof"
+        onClick={() => setMobileDrawerOpen(false)}
+        className="mt-4 block p-3.5 rounded-[14px] bg-gradient-to-br from-[#FF4A1C]/14 via-[#FF4A1C]/6 to-transparent border border-[#FF4A1C]/30 hover:border-[#FF4A1C]/60 transition"
+      >
+        <div className="flex items-center justify-between font-mono text-[11px] font-bold text-[#FF4A1C]">
+          <span className="flex items-center gap-1.5">
+            <Coins className="w-3.5 h-3.5" />
+            <span>$ETCHPAD × cbBTC</span>
+          </span>
+          {holderState.isHolder && (
+            <span className="inline-flex items-center gap-0.5 text-[#22C55E]">
+              <Sparkles className="w-3 h-3" /> 0% FEE
+            </span>
+          )}
         </div>
-        <p className="mt-1.5 text-[12px] leading-[1.45] text-[var(--ep-secondary)]">
-          Hold <span className="font-mono font-semibold text-[var(--ep-ink)]">$ETCHPAD</span> for
-          0% platform fees, 50-name bulk checks, and priority claim speed.
-        </p>
-      </div>
+
+        {holderState.connected && holderState.mintConfigured ? (
+          <div className="mt-1.5 font-mono text-[11.5px]">
+            <div className="font-bold text-[var(--ep-ink)]">
+              {holderState.etchpadBalance.toLocaleString()} $ETCHPAD
+            </div>
+            <div className="text-[11px] text-[var(--ep-secondary)] mt-0.5">
+              {holderState.isHolder
+                ? "Pro perks + Daily 00:00 UTC cbBTC active"
+                : `Need ${holderState.proThreshold.toLocaleString()} for 0% fee & cbBTC`}
+            </div>
+          </div>
+        ) : (
+          <p className="mt-1.5 text-[11.5px] leading-[1.45] text-[var(--ep-secondary)]">
+            {holderState.mintConfigured
+              ? "Connect Phantom to verify $ETCHPAD for 0% fee & daily cbBTC."
+              : "Hold $ETCHPAD on Solana for 0% fee, #1 sniper slots & daily cbBTC drops."}
+          </p>
+        )}
+      </Link>
     </div>
   );
 
@@ -263,30 +308,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
 
             <div className="truncate">
-              <span className="text-[14.5px] sm:text-[15.5px] font-semibold">
+              <span className="text-[14px] sm:text-[15.5px] font-semibold">
                 {currentNav.label}
               </span>
             </div>
           </div>
 
-          {/* Right Controls: Network Mode + Theme Toggle + Wallet Connect */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Network Indicator / Switcher */}
+          {/* Right Controls: Network + Theme + Primary Phantom Connect + Optional BTC Wallet */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setNetwork(network === "mainnet" ? "signet" : "mainnet")}
-              title="Click to switch between Real Bitcoin (Mainnet) and Free Test Mode (Signet)"
-              className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-full ep-app-track border font-mono text-[11.5px] transition hover:border-[#FF4A1C]/50"
+              title="Switch Bitcoin Mainnet vs Signet Dry-Run"
+              className="hidden xl:inline-flex items-center gap-1.5 h-8 px-3 rounded-full ep-app-track border font-mono text-[11px] transition hover:border-[#FF4A1C]/50"
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
                   network === "mainnet" ? "bg-[#22C55E]" : "bg-[#FFB56B]"
                 }`}
               />
-              <span>{network === "mainnet" ? "Bitcoin Mainnet" : "Test Mode"}</span>
+              <span>{network === "mainnet" ? "BTC Mainnet" : "BTC Signet"}</span>
             </button>
 
-            {/* 1-Click Dark <-> Light Mode Toggle */}
             <button
               type="button"
               onClick={toggleAppTheme}
@@ -301,18 +344,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
             </button>
 
-            {/* Connected Bitcoin Wallet Pill */}
+            {/* Primary Zero-Friction Phantom / Solflare Connect */}
+            <SolanaConnectButton variant="app" />
+
+            {/* Optional Bitcoin Wallet Connect */}
             <button
               type="button"
               onClick={() => setWalletModalOpen(true)}
-              className={`inline-flex items-center gap-2 h-8 sm:h-9 px-3.5 sm:px-4 rounded-full text-[12.5px] font-semibold transition ${
-                wallet
-                  ? "ep-app-track border hover:border-[#FF4A1C]"
-                  : "bg-[#FF4A1C] hover:bg-[#E63E12] text-white"
-              }`}
+              title="Optional Bitcoin Wallet (Not required when paying etch fees in SOL)"
+              className="hidden sm:inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 rounded-full ep-app-track border hover:border-[#FF4A1C] text-[11.5px] font-medium text-[var(--ep-secondary)] hover:text-[var(--ep-ink)] transition"
             >
               <Wallet className="w-3.5 h-3.5" />
-              <span className="font-mono">{truncatedAddr}</span>
+              <span className="font-mono">{truncatedBtcAddr}</span>
             </button>
           </div>
         </header>

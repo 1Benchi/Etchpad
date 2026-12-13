@@ -7,6 +7,7 @@ import {
   ConnectedBitcoinWallet,
   WalletProviderId,
 } from "@/lib/bitcoin/wallet";
+import { SolanaWalletProvider } from "./SolanaWalletProvider";
 
 export type AppThemeMode = "dark" | "light";
 export type NetworkMode = "mainnet" | "signet";
@@ -163,7 +164,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <EtchPadContext.Provider value={value}>{children}</EtchPadContext.Provider>
+      <SolanaWalletProvider>
+        <EtchPadContext.Provider value={value}>{children}</EtchPadContext.Provider>
+      </SolanaWalletProvider>
     </QueryClientProvider>
   );
 }

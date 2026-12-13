@@ -5,10 +5,10 @@ const FOOTER_COLUMNS = [
   {
     heading: "Product",
     links: [
-      { label: "Name Checker", href: "/app/checker" },
+      { label: "Name & CA Checker", href: "/app/checker" },
       { label: "4-Letter Calendar", href: "/app/calendar" },
-      { label: "Launch Studio", href: "/app/studio" },
-      { label: "My Reserved Names", href: "/app/queue" },
+      { label: "Launch Studio (SOL/BTC)", href: "/app/studio" },
+      { label: "cbBTC /proof Ledger", href: "/app/proof" },
       { label: "50-Name Bulk Check", href: "/app/bulk" },
     ],
   },

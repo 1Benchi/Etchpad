@@ -2,6 +2,7 @@ import React from "react";
 import { Navbar } from "@/components/landing/Navbar";
 import { HeroBookend } from "@/components/landing/HeroBookend";
 import { EcosystemMarquee } from "@/components/landing/EcosystemMarquee";
+import { SolanaRailSection } from "@/components/landing/SolanaRailSection";
 import { CommitShieldDemo } from "@/components/landing/CommitShieldDemo";
 import { BlockCascadeSection } from "@/components/landing/BlockCascadeSection";
 import { FeatureTabsSection } from "@/components/landing/FeatureTabsSection";
@@ -19,46 +20,51 @@ export default function LandingPage() {
         <Navbar />
 
         <main>
-        {/* 2. Hero Fiery Bookend Card */}
-        <RevealOnScroll>
-          <HeroBookend />
-        </RevealOnScroll>
+          {/* 2. Hero Fiery Bookend Card */}
+          <RevealOnScroll>
+            <HeroBookend />
+          </RevealOnScroll>
 
-        {/* 3. Traction & Ecosystem Marquee */}
-        <RevealOnScroll>
-          <EcosystemMarquee />
-        </RevealOnScroll>
+          {/* 3. Traction & Ecosystem Marquee */}
+          <RevealOnScroll>
+            <EcosystemMarquee />
+          </RevealOnScroll>
 
-        {/* 4. Interactive Problem & Commit-Shield Proof Demo */}
-        <RevealOnScroll>
-          <CommitShieldDemo />
-        </RevealOnScroll>
+          {/* 3B. Compact Solana <-> Bitcoin + Daily cbBTC Architectural Band */}
+          <RevealOnScroll>
+            <SolanaRailSection />
+          </RevealOnScroll>
 
-        {/* 5. Core Engine Cascade + Live Next Block Stream + 4-Column Architectural Strip */}
-        <RevealOnScroll>
-          <BlockCascadeSection />
-        </RevealOnScroll>
+          {/* 4. Interactive Problem & Commit-Shield Proof Demo */}
+          <RevealOnScroll>
+            <CommitShieldDemo />
+          </RevealOnScroll>
 
-        {/* 6. Interactive 4-Tab Feature Showcase */}
-        <RevealOnScroll>
-          <FeatureTabsSection />
-        </RevealOnScroll>
+          {/* 5. Core Engine Cascade + Live Next Block Stream + 4-Column Architectural Strip */}
+          <RevealOnScroll>
+            <BlockCascadeSection />
+          </RevealOnScroll>
 
-        {/* 7. Launch Studio & Mempool Choreography Showcase */}
-        <RevealOnScroll>
-          <StudioChoreography />
-        </RevealOnScroll>
+          {/* 6. Interactive 4-Tab Feature Showcase */}
+          <RevealOnScroll>
+            <FeatureTabsSection />
+          </RevealOnScroll>
 
-        {/* 8. Hairline FAQ Accordion */}
-        <RevealOnScroll>
-          <FaqAccordion />
-        </RevealOnScroll>
+          {/* 7. Launch Studio & Mempool Choreography Showcase */}
+          <RevealOnScroll>
+            <StudioChoreography />
+          </RevealOnScroll>
 
-        {/* 9. Final Fiery Bookend CTA Card */}
-        <RevealOnScroll>
-          <FinalCtaBookend />
-        </RevealOnScroll>
-      </main>
+          {/* 8. Hairline FAQ Accordion */}
+          <RevealOnScroll>
+            <FaqAccordion />
+          </RevealOnScroll>
+
+          {/* 9. Final Fiery Bookend CTA Card */}
+          <RevealOnScroll>
+            <FinalCtaBookend />
+          </RevealOnScroll>
+        </main>
 
         {/* Clean Obsidian Footer */}
         <Footer />

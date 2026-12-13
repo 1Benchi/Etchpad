@@ -47,6 +47,12 @@ export interface QueuedEtchOrder {
   commitConfirmations: number; // 0..6
   commitTxid: string | null;
   revealTxid: string | null;
+  paymentRail?: "btc" | "sol";
+  solanaWallet?: string | null;
+  solPaymentAmount?: number | null;
+  solPaymentTxSig?: string | null;
+  sourceSolanaMint?: string | null;
+  prioritySlotBidEtchpad?: number | null;
   createdAt: string;
   updatedAt: string;
 }

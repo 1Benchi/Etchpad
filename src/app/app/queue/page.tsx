@@ -17,13 +17,17 @@ import {
 } from "lucide-react";
 import { useEtchPad } from "@/components/providers/Providers";
 import { useBitcoinStatus } from "@/lib/hooks/useBitcoinStatus";
+import { useEtchpadBalance } from "@/lib/hooks/useEtchpadBalance";
 import { formatBlockCountdown } from "@/lib/runes/ord-math";
 import type { QueuedEtchOrder } from "@/lib/db/queue-store";
 
 export default function QueuePage() {
   const { ownerId, wallet } = useEtchPad();
+  const { solanaAddress } = useEtchpadBalance();
   const { data: btcStatus } = useBitcoinStatus();
   const queryClient = useQueryClient();
+
+  const effectiveOwnerId = solanaAddress || ownerId;
 
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [editingRbfId, setEditingRbfId] = useState<string | null>(null);
@@ -31,9 +35,9 @@ export default function QueuePage() {
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
 
   const { data, isLoading } = useQuery<{ orders: QueuedEtchOrder[] }>({
-    queryKey: ["queue-orders", ownerId],
+    queryKey: ["queue-orders", effectiveOwnerId],
     queryFn: async () => {
-      const res = await fetch(`/api/queue?ownerId=${encodeURIComponent(ownerId)}`);
+      const res = await fetch(`/api/queue?ownerId=${encodeURIComponent(effectiveOwnerId)}`);
       if (!res.ok) throw new Error("Failed to load your reserved names");
       return res.json();
     },
@@ -202,6 +206,16 @@ export default function QueuePage() {
                       <span className="font-mono text-[11px] uppercase px-2 py-0.5 rounded-full ep-app-track border text-[var(--ep-muted)]">
                         {order.network}
                       </span>
+                      {order.paymentRail === "sol" && (
+                        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#FF4A1C]/15 text-[#FF4A1C] font-semibold">
+                          ◎ SOL RAIL{order.solPaymentAmount ? ` · ~${order.solPaymentAmount} SOL` : ""}
+                        </span>
+                      )}
+                      {order.prioritySlotBidEtchpad && (
+                        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#22C55E]/15 text-[#22C55E] font-semibold">
+                          #1 SLOT · {order.prioritySlotBidEtchpad.toLocaleString()} $ETCHPAD
+                        </span>
+                      )}
                     </div>
                     <div className="mt-1 font-mono text-[12px] text-[var(--ep-secondary)]">
                       Unlocks at Block #{order.unlockBlock.toLocaleString()}{" "}

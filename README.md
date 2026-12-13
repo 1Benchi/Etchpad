@@ -16,7 +16,13 @@ Copy `.env.example` to `.env.local` (or configure in Vercel Project Settings):
 
 | Variable | Description |
 | --- | --- |
-| `NEXT_PUBLIC_CA_ADDRESS` | Public `$ETCHPAD` contract / token address displayed in the Hero badge (`CA · COMING SOON` when empty; auto-enables 1-click copy when set). |
+| `NEXT_PUBLIC_CA_ADDRESS` | Public `$ETCHPAD` contract / token address |
+| `NEXT_PUBLIC_SOLANA_NETWORK` | `mainnet-beta` (default) or `devnet` |
+| `NEXT_PUBLIC_SOLANA_RPC_URL` | Solana RPC endpoint (defaults to `https://api.mainnet-beta.solana.com`) |
+| `NEXT_PUBLIC_ETCHPAD_MINT` | `$ETCHPAD` SPL Mint Address on Solana |
+| `NEXT_PUBLIC_SOL_TREASURY_ADDRESS` | Solana treasury address receiving Pay-in-SOL etch orders |
+| `NEXT_PUBLIC_ETCHPAD_PRO_THRESHOLD` | Minimum `$ETCHPAD` balance (default `100000`) for 0% fee & daily `cbBTC` |
+| `NEXT_PUBLIC_PUMPFUN_URL` | Optional Pump.fun link for `$ETCHPAD` |
 | `NEXT_PUBLIC_BITCOIN_NETWORK` | `mainnet` (default) or `signet` |
 | `HIRO_API_KEY` | Optional Hiro API key for higher rate limits on live Rune existence lookups |
 | `DATABASE_URL` | Optional Neon / Vercel Postgres connection URL for production queue persistence |

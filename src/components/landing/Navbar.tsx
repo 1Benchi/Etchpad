@@ -4,11 +4,13 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useBitcoinStatus } from "@/lib/hooks/useBitcoinStatus";
+import { SolanaConnectButton } from "@/components/app/SolanaConnectButton";
 
 const NAV_LINKS = [
   { label: "Checker", href: "/app/checker" },
   { label: "Calendar", href: "/app/calendar" },
   { label: "Studio", href: "/app/studio" },
+  { label: "Proof", href: "/app/proof" },
   { label: "Bulk Check", href: "/app/bulk" },
   { label: "Guide", href: "/app/docs" },
 ];
@@ -55,23 +57,23 @@ export function Navbar() {
           </Link>
 
           {/* Center Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-6">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-[13.5px] font-medium text-[#A19B99] hover:text-white transition-colors"
+                className="text-[13px] font-medium text-[#A19B99] hover:text-white transition-colors"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          {/* Right Telemetry Pill + Open App CTA */}
-          <div className="flex items-center gap-2.5">
+          {/* Right Telemetry Pill + Connect Phantom + Open App CTA */}
+          <div className="flex items-center gap-2">
             <Link
               href="/app/calendar"
-              className="hidden sm:inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-[#121114]/90 border border-[#221F20] hover:border-[#3A3536] text-[12px] font-mono text-[#A19B99] hover:text-white transition"
+              className="hidden xl:inline-flex items-center gap-2 h-8 px-3 rounded-full bg-[#121114]/90 border border-[#221F20] hover:border-[#3A3536] text-[11.5px] font-mono text-[#A19B99] hover:text-white transition"
               title="Live Bitcoin Mainnet Tip Height & Mempool Standard Fee"
             >
               <span
@@ -85,18 +87,20 @@ export function Navbar() {
               />
               {btcStatus ? (
                 <span>
-                  Block #{btcStatus.height.toLocaleString()} · {btcStatus.fees.standard} sat/vB
+                  #{btcStatus.height.toLocaleString()} · {btcStatus.fees.standard} sat/vB
                 </span>
-              ) : isError ? (
-                <span>Mainnet sync retry…</span>
               ) : (
-                <span>Syncing Bitcoin tip…</span>
+                <span>Syncing tip…</span>
               )}
             </Link>
 
+            <div className="hidden sm:block">
+              <SolanaConnectButton variant="navbar" />
+            </div>
+
             <Link
               href="/app/studio"
-              className="inline-flex items-center justify-center h-8 sm:h-9 px-4 rounded-full bg-white text-[#0B0A0C] hover:bg-white/90 text-[13px] font-semibold tracking-[-0.01em] transition shadow-sm"
+              className="inline-flex items-center justify-center h-8 sm:h-9 px-3.5 sm:px-4 rounded-full bg-white text-[#0B0A0C] hover:bg-white/90 text-[12.5px] sm:text-[13px] font-semibold tracking-[-0.01em] transition shadow-sm"
             >
               Open app
             </Link>
@@ -129,13 +133,17 @@ export function Navbar() {
             </span>
           </div>
 
+          <div className="mb-3 sm:hidden flex justify-center">
+            <SolanaConnectButton variant="navbar" />
+          </div>
+
           <div className="divide-y divide-[#221F20] border-y border-[#221F20]">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="h-[56px] flex items-center justify-between px-2 text-[15px] font-medium text-white hover:text-[#FFB56B] transition"
+                className="h-[52px] flex items-center justify-between px-2 text-[15px] font-medium text-white hover:text-[#FFB56B] transition"
               >
                 <span>{item.label}</span>
                 <ArrowUpRight className="w-4 h-4 text-[#6D6765]" />
@@ -152,11 +160,11 @@ export function Navbar() {
               Launch Studio
             </Link>
             <Link
-              href="/app/calendar"
+              href="/app/proof"
               onClick={() => setMobileOpen(false)}
               className="h-11 rounded-full bg-[#121114] border border-[#221F20] text-white font-medium text-[13.5px] flex items-center justify-center transition"
             >
-              Drop Calendar
+              cbBTC /proof
             </Link>
           </div>
         </div>

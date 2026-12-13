@@ -37,14 +37,16 @@ function CheckerPageContent() {
       {/* Header */}
       <div>
         <div className="font-mono text-[11px] uppercase tracking-widest text-[#FF4A1C] font-semibold">
-          SEARCH ANY BITCOIN NAME
+          SOLANA CA → BITCOIN RUNE SCANNER
         </div>
         <h1 className="mt-1 text-[24px] sm:text-[32px] font-bold tracking-[-0.025em]">
-          Instant Name Checker
+          Instant Name &amp; Solana CA Checker
         </h1>
-        <p className="mt-1.5 text-[14px] text-[var(--ep-secondary)] max-w-[680px]">
-          Type any word or ticker below (1 to 28 letters) to see if someone already took it, how
-          rare it is, the exact day it unlocks on Bitcoin, and how much it costs to claim.
+        <p className="mt-1.5 text-[14px] text-[var(--ep-secondary)] max-w-[700px]">
+          Paste any Solana memecoin CA (or <span className="font-mono">$TICKER</span> like{" "}
+          <span className="font-mono">$PNUT</span>, <span className="font-mono">$BONK</span>,{" "}
+          <span className="font-mono">$GOAT</span>) or type any 1–28 letter name to check its exact
+          Bitcoin unlock block, SOL etch fee, and viral X card.
         </p>
       </div>
 

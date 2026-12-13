@@ -7,6 +7,7 @@ import {
   QueuedEtchOrder,
   saveQueuedOrder,
 } from "@/lib/db/queue-store";
+import { appendProofLedgerEntry } from "@/lib/db/slots-and-proof-store";
 import { isValidRuneName, parseSpacedRune, unlockHeight } from "@/lib/runes/ord-math";
 import { encodeRunestone } from "@/lib/runes/runestone";
 import { calculateEtchCost } from "@/lib/runes/fees";
@@ -29,6 +30,12 @@ const CreateQueueOrderSchema = z.object({
   targetSatVb: z.number().min(0.5).max(5000),
   maxRbfSatVb: z.number().min(0.5).max(10000),
   holderDiscount: z.boolean().default(false),
+  paymentRail: z.enum(["btc", "sol"]).default("btc"),
+  solanaWallet: z.string().max(64).nullable().optional(),
+  solPaymentAmount: z.number().min(0).max(1000).nullable().optional(),
+  solPaymentTxSig: z.string().max(128).nullable().optional(),
+  sourceSolanaMint: z.string().max(64).nullable().optional(),
+  prioritySlotBidEtchpad: z.number().int().min(0).nullable().optional(),
 });
 
 const PatchQueueOrderSchema = z.object({
@@ -126,11 +133,32 @@ export async function POST(req: Request) {
       commitConfirmations: 0,
       commitTxid: null,
       revealTxid: null,
+      paymentRail: data.paymentRail,
+      solanaWallet: data.solanaWallet ?? null,
+      solPaymentAmount: data.solPaymentAmount ?? null,
+      solPaymentTxSig: data.solPaymentTxSig ?? null,
+      sourceSolanaMint: data.sourceSolanaMint ?? null,
+      prioritySlotBidEtchpad: data.prioritySlotBidEtchpad ?? null,
       createdAt: nowIso,
       updatedAt: nowIso,
     };
 
     await saveQueuedOrder(order);
+
+    if (data.paymentRail === "sol" && data.solPaymentTxSig && data.solPaymentAmount) {
+      await appendProofLedgerEntry({
+        id: `prf_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
+        timestamp: nowIso,
+        eventType: "SOL_ETCH_FEE",
+        runeName: encoded.cleanName,
+        amountLabel: `${data.solPaymentAmount} SOL`,
+        solAmount: data.solPaymentAmount,
+        solanaTxSig: data.solPaymentTxSig,
+        bitcoinTxid: null,
+        note: `Pay-in-SOL Auto-Etch queued for ${encoded.formattedName} (#${targetUnlock.toLocaleString()})`,
+      });
+    }
+
     return NextResponse.json({ order }, { status: 201 });
   } catch (err) {
     return NextResponse.json(

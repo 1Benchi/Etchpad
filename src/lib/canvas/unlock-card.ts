@@ -17,7 +17,10 @@ export interface UnlockCardPayload {
   estimatedDateLabel: string;
   etchCostUsd: number;
   etchCostSats: number;
+  etchCostSol?: number | null;
   feeRateSatVb: number;
+  solanaSourceTicker?: string | null; // e.g. "$PNUT"
+  goldEdition?: boolean; // $ETCHPAD Pro Holder Gold Card
 }
 
 function drawRoundedRect(
@@ -149,25 +152,34 @@ export async function downloadUnlockCardPng(payload: UnlockCardPayload): Promise
   ctx.textBaseline = "middle";
   ctx.fillText("EtchPad", leftX + 74, topY + 29);
 
-  // Top-right Rarity Grade Pill
-  const gradeText = `RARITY GRADE: ${payload.grade}`;
+  // Top-right Rarity Grade / Gold Holder Pill
+  const gradeText = payload.goldEdition
+    ? `★ GOLD HOLDER · GRADE ${payload.grade}`
+    : `RARITY GRADE: ${payload.grade}`;
   ctx.font = "700 22px 'Geist Mono', ui-monospace, monospace";
   const gradeMetrics = ctx.measureText(gradeText);
   const pillW = gradeMetrics.width + 52;
   const pillX = W - 112 - pillW;
   drawRoundedRect(ctx, pillX, topY + 4, pillW, 48, 24);
-  ctx.fillStyle = "rgba(11, 10, 12, 0.78)";
+  ctx.fillStyle = payload.goldEdition ? "rgba(25, 18, 6, 0.88)" : "rgba(11, 10, 12, 0.78)";
   ctx.fill();
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = payload.goldEdition
+    ? "rgba(255, 215, 102, 0.85)"
+    : "rgba(255, 255, 255, 0.28)";
+  ctx.lineWidth = payload.goldEdition ? 2 : 1.5;
   ctx.stroke();
 
-  ctx.fillStyle = payload.grade === "S" ? "#FFB56B" : "#FFFFFF";
+  ctx.fillStyle = payload.goldEdition || payload.grade === "S" ? "#FFD278" : "#FFFFFF";
   ctx.fillText(gradeText, pillX + 26, topY + 29);
 
-  // Center Eyebrow Pill
-  const statusHeadline =
-    payload.status === "TAKEN"
+  // Center Eyebrow Pill (stamps SOLANA TICKER $PNUT -> BITCOIN BLOCK #U when checked from Solana!)
+  const cleanSolTicker = payload.solanaSourceTicker
+    ? `$${payload.solanaSourceTicker.replace(/^\$/, "").toUpperCase()}`
+    : null;
+
+  const statusHeadline = cleanSolTicker
+    ? `SOLANA TICKER ${cleanSolTicker} -> BITCOIN BLOCK #${payload.unlockBlock.toLocaleString()}`
+    : payload.status === "TAKEN"
       ? `ALREADY CLAIMED ON BITCOIN · BLOCK #${payload.unlockBlock.toLocaleString()}`
       : payload.status === "UNLOCKED"
         ? `AVAILABLE NOW ON BITCOIN · BLOCK #${payload.unlockBlock.toLocaleString()}`
@@ -237,7 +249,9 @@ export async function downloadUnlockCardPng(payload: UnlockCardPayload): Promise
     },
     {
       label: "COST TO CLAIM",
-      value: `~$${payload.etchCostUsd.toFixed(2)} (${payload.etchCostSats.toLocaleString()} sats)`,
+      value: payload.etchCostSol
+        ? `~${payload.etchCostSol} SOL (~$${payload.etchCostUsd.toFixed(2)})`
+        : `~$${payload.etchCostUsd.toFixed(2)} (${payload.etchCostSats.toLocaleString()} sats)`,
     },
     {
       label: "LAUNCHPAD",

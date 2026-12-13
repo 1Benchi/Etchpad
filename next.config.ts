@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  webpack: (config) => {
+    config.externals = [...(config.externals || []), "pino-pretty", "lokijs", "encoding"];
+    return config;
+  },
 };
 
 export default nextConfig;
