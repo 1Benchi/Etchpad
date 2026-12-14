@@ -31,8 +31,9 @@ const FOOTER_COLUMNS = [
     ],
   },
   {
-    heading: "More",
+    heading: "Community & More",
     links: [
+      { label: "X (@etchpaddotxyz)", href: "https://x.com/etchpaddotxyz", external: true },
       { label: "$ETCHPAD Perks", href: "/app/docs#etchpad-token" },
       { label: "Official Runes Guide", href: "https://docs.ordinals.com/runes.html", external: true },
       { label: "Hiro Data API", href: "https://docs.hiro.so/bitcoin/runes", external: true },
@@ -69,9 +70,28 @@ export function Footer() {
               Bitcoin token safely starting at Block 980,000.
             </p>
 
-            <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#121114] border border-[#221F20] font-mono text-[11px] text-[#A19B99]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-              You keep full wallet custody · Live Bitcoin data
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <a
+                href="https://x.com/etchpaddotxyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow EtchPad on X (@etchpaddotxyz)"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#121114] hover:bg-[#18161A] border border-[#221F20] hover:border-[#FF4A1C]/50 font-mono text-[11.5px] text-white transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="w-3.5 h-3.5 fill-current text-white"
+                >
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+                <span>@etchpaddotxyz</span>
+              </a>
+
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#121114] border border-[#221F20] font-mono text-[11px] text-[#A19B99]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+                Live Bitcoin &amp; Solana data
+              </div>
             </div>
           </div>
 
