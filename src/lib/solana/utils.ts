@@ -10,7 +10,10 @@
 import { cleanRuneName, isValidRuneName } from "../runes/ord-math";
 
 export const SOLANA_CBBTC_MINT = "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij";
+export const DEFAULT_SOL_TREASURY_ADDRESS = "DB898GPivD3RgMUu9E6GCEAjACYxpLvKabpyRNHRuaaE";
 export const LAMPORTS_PER_SOL_NUM = 1_000_000_000;
+/** Minimum 0.001 SOL (1,000,000 lamports > 890,880 rent-exempt floor) so transfers to a fresh 0-SOL treasury never fail rent checks. */
+export const MIN_RENT_SAFE_LAMPORTS = 1_000_000;
 
 /**
  * Canonical Solana Mainnet Mint CAs for popular quick-pick tickers so `$BONK`, `$PNUT`, `$GOAT`, etc.
@@ -123,7 +126,7 @@ export function convertEtchCostToSol(params: {
 
   const totalUsd = (safeSats / 100_000_000) * safeBtcUsd;
   const rawSol = totalUsd / safeSolUsd;
-  const totalLamports = Math.max(10_000, Math.ceil(rawSol * LAMPORTS_PER_SOL_NUM));
+  const totalLamports = Math.max(MIN_RENT_SAFE_LAMPORTS, Math.ceil(rawSol * LAMPORTS_PER_SOL_NUM));
   const totalSol = Number((totalLamports / LAMPORTS_PER_SOL_NUM).toFixed(5));
 
   return {

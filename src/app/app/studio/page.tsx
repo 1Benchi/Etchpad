@@ -1,12 +1,14 @@
 "use client";
 
-import React, { Suspense, useEffect, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Buffer } from "buffer";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import {
+  Connection,
   PublicKey,
   SystemProgram,
   Transaction,
@@ -42,6 +44,7 @@ import {
 import { requestWalletPsbtSignature } from "@/lib/bitcoin/wallet";
 import {
   convertEtchCostToSol,
+  DEFAULT_SOL_TREASURY_ADDRESS,
   isSolanaMintAddress,
   isValidTaprootAddress,
 } from "@/lib/solana/utils";
@@ -58,6 +61,25 @@ import { PrioritySlotCard } from "@/components/app/PrioritySlotCard";
 const PRESET_SYMBOLS = ["Ø", "⚡", "◈", "₿", "✦", "❖"];
 const SPL_MEMO_PROGRAM_ID = "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr";
 
+async function confirmSolanaSignatureHttp(connection: Connection, signature: string): Promise<void> {
+  const deadline = Date.now() + 45_000;
+  while (Date.now() < deadline) {
+    const resp = await connection.getSignatureStatuses([signature], {
+      searchTransactionHistory: true,
+    });
+    const st = resp?.value?.[0];
+    if (st) {
+      if (st.err) {
+        throw new Error(`Solana transaction failed on-chain: ${JSON.stringify(st.err)}`);
+      }
+      if (st.confirmationStatus === "confirmed" || st.confirmationStatus === "finalized") {
+        return;
+      }
+    }
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+}
+
 function StudioPageContent() {
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
@@ -73,6 +95,7 @@ function StudioPageContent() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [paymentRail, setPaymentRail] = useState<"sol" | "btc">("sol");
   const [taprootInput, setTaprootInput] = useState("");
+  const step3TaprootRef = useRef<HTMLInputElement | null>(null);
   const [sourceSolanaMint, setSourceSolanaMint] = useState<string | null>(null);
   const [lockedSlotBid, setLockedSlotBid] = useState<number | null>(null);
 
@@ -243,7 +266,8 @@ function StudioPageContent() {
     solPrice,
   ]);
 
-  const solTreasuryAddress = process.env.NEXT_PUBLIC_SOL_TREASURY_ADDRESS?.trim() || "";
+  const solTreasuryAddress =
+    process.env.NEXT_PUBLIC_SOL_TREASURY_ADDRESS?.trim() || DEFAULT_SOL_TREASURY_ADDRESS;
   const solanaNetMode =
     process.env.NEXT_PUBLIC_SOLANA_NETWORK === "devnet" ? "devnet" : "mainnet-beta";
 
@@ -295,18 +319,27 @@ function StudioPageContent() {
     if (!studioState) return;
     setActionError(null);
 
+    if (withSolTransfer && (!solConnected || !solPubkey)) {
+      setSolModalVisible(true);
+      return;
+    }
+
     if (paymentRail === "sol" && taprootInput.trim() && !taprootValid) {
+      step3TaprootRef.current?.focus();
       setActionError(
-        `Please enter a valid 62-character ${network === "mainnet" ? "bc1p..." : "tb1p..."
+        `Please enter a valid 62-character ${
+          network === "mainnet" ? "bc1p..." : "tb1p..."
         } Bitcoin Taproot receiving address.`
       );
       return;
     }
 
     if (paymentRail === "sol" && withSolTransfer && !taprootValid) {
+      step3TaprootRef.current?.focus();
       setActionError(
-        `Enter your ${network === "mainnet" ? "bc1p..." : "tb1p..."
-        } Bitcoin Taproot receiving address so EtchPad knows where to deliver your etched Runes.`
+        `Please paste a valid 62-character ${
+          network === "mainnet" ? "bc1p..." : "tb1p..."
+        } Bitcoin receiving address above so EtchPad knows where to send your etched Runes.`
       );
       return;
     }
@@ -355,15 +388,10 @@ function StudioPageContent() {
         tx.feePayer = solPubkey;
 
         // Real Phantom/Solflare transaction signature — NEVER fabricated!
-        const sig = await sendTransaction(tx, connection);
-        await connection.confirmTransaction(
-          {
-            signature: sig,
-            blockhash: latest.blockhash,
-            lastValidBlockHeight: latest.lastValidBlockHeight,
-          },
-          "confirmed"
-        );
+        const sig = await sendTransaction(tx, connection, {
+          preflightCommitment: "confirmed",
+        });
+        await confirmSolanaSignatureHttp(connection, sig);
         confirmedSig = sig;
         setSolTxSignature(sig);
       }
@@ -937,14 +965,60 @@ function StudioPageContent() {
                 )}
               </div>
 
-              {/* Delivery Summary */}
-              <div className="p-3.5 rounded-xl ep-app-track border font-mono text-[12px] space-y-1">
-                <div className="text-[10.5px] text-[var(--ep-muted)]">
-                  BITCOIN TAPROOT RECEIVING ADDRESS (RUNES DELIVERED AT BLOCK #
-                  {studioState.targetBlock.toLocaleString()})
+              {/* Delivery Summary / Editable Taproot Receiving Address */}
+              {paymentRail === "sol" ? (
+                <div className="p-4 rounded-xl ep-app-track border space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[var(--ep-secondary)]">
+                      Bitcoin Receiving Address ({network === "mainnet" ? "bc1p…" : "tb1p…"}) — Delivered at Block #{studioState.targetBlock.toLocaleString()}
+                    </label>
+                    <a
+                      href="https://www.xverse.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[#FF4A1C] hover:underline"
+                    >
+                      Need a free bc1p address? <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                  <input
+                    ref={step3TaprootRef}
+                    type="text"
+                    value={taprootInput}
+                    onChange={(e) => {
+                      setTaprootInput(e.target.value.trim());
+                      if (actionError) setActionError(null);
+                    }}
+                    placeholder={
+                      network === "mainnet"
+                        ? "Paste your bc1p... Bitcoin Taproot receiving address"
+                        : "Paste your tb1p... Signet Taproot receiving address"
+                    }
+                    className={`w-full h-10 px-3.5 rounded-xl ep-app-surface border font-mono text-[12.5px] focus:outline-none ${
+                      taprootInput
+                        ? taprootValid
+                          ? "border-[#22C55E]"
+                          : "border-red-500"
+                        : "border-[#FF4A1C]/60 focus:border-[#FF4A1C]"
+                    }`}
+                  />
+                  <div className="font-mono text-[11px] text-[var(--ep-secondary)]">
+                    {taprootInput
+                      ? taprootValid
+                        ? "✓ Valid Bitcoin Taproot address — 100% of your etched tokens will arrive here."
+                        : `Must start with ${network === "mainnet" ? "bc1p" : "tb1p"} and be 62 characters long.`
+                      : "Required before paying in SOL so your Bitcoin tokens go straight to your wallet."}
+                  </div>
                 </div>
-                <div className="break-all font-semibold">{recipientAddr}</div>
-              </div>
+              ) : (
+                <div className="p-3.5 rounded-xl ep-app-track border font-mono text-[12px] space-y-1">
+                  <div className="text-[10.5px] text-[var(--ep-muted)]">
+                    BITCOIN TAPROOT RECEIVING ADDRESS (RUNES DELIVERED AT BLOCK #
+                    {studioState.targetBlock.toLocaleString()})
+                  </div>
+                  <div className="break-all font-semibold">{recipientAddr}</div>
+                </div>
+              )}
 
               {hiroTaken && (
                 <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/35 text-[12.5px] text-amber-300 flex items-start gap-2.5">
@@ -1058,37 +1132,37 @@ function StudioPageContent() {
                         <FileCode2 className="w-4 h-4 text-[#FF4A1C]" />
                         <span>Inspect / Sign PSBT</span>
                       </button>
+                      <button
+                        type="button"
+                        disabled={submitting || (hiroTaken && network === "mainnet")}
+                        onClick={() => handleQueueOrder(false)}
+                        className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#FF4A1C] hover:bg-[#E63E12] text-white font-semibold text-[13px] transition disabled:opacity-50 shadow-[0_0_24px_rgba(255,74,28,0.3)]"
+                      >
+                        <ShieldCheck className="w-4 h-4" />
+                        <span>
+                          {submitting
+                            ? "Saving…"
+                            : `Reserve for #${studioState.targetBlock.toLocaleString()}`}
+                        </span>
+                      </button>
                     </>
-                  ) : isSolanaMintAddress(solTreasuryAddress) ? (
+                  ) : (
                     <button
                       type="button"
                       disabled={submitting || (hiroTaken && network === "mainnet")}
                       onClick={() => handleQueueOrder(true)}
-                      className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-[#0B0A0C] font-bold text-[13px] transition disabled:opacity-50"
+                      className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#FF4A1C] hover:bg-[#E63E12] text-white font-semibold text-[13.5px] transition disabled:opacity-50 shadow-[0_0_24px_rgba(255,74,28,0.32)] cursor-pointer"
                     >
+                      <ShieldCheck className="w-4 h-4" />
                       <span>
-                        {!solConnected
-                          ? "Connect Solana to Pay SOL"
-                          : `Pay ~${studioState.solQuote?.totalSol ?? "—"} SOL & Arm`}
+                        {submitting
+                          ? "Confirming SOL Payment…"
+                          : !solConnected
+                            ? `Connect Solana Wallet & Pay ~${studioState.solQuote?.totalSol ?? "—"} SOL`
+                            : `Pay ~${studioState.solQuote?.totalSol ?? "—"} SOL & Reserve #${studioState.targetBlock.toLocaleString()}`}
                       </span>
                     </button>
-                  ) : null}
-
-                  <button
-                    type="button"
-                    disabled={submitting || (hiroTaken && network === "mainnet")}
-                    onClick={() => handleQueueOrder(false)}
-                    className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#FF4A1C] hover:bg-[#E63E12] text-white font-semibold text-[13px] transition disabled:opacity-50 shadow-[0_0_24px_rgba(255,74,28,0.3)]"
-                  >
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>
-                      {submitting
-                        ? "Saving…"
-                        : paymentRail === "sol"
-                          ? `Reserve in SOL Queue (#${studioState.targetBlock.toLocaleString()})`
-                          : `Reserve for #${studioState.targetBlock.toLocaleString()}`}
-                    </span>
-                  </button>
+                  )}
                 </div>
               </div>
             </div>
